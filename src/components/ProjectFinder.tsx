@@ -13,7 +13,7 @@ const mainSlugs = [
   "wallpaper-installation-nyc", "office-painting-nyc",
   "exterior-painting-nyc", "rental-turnover-painting-nyc",
 ];
-const categoryOrder = ["Homes & apartments", "Rooms & interior details", "Specialty & finishing", "Commercial", "Project planning & access", "Decorative wall finishes", "Carpentry & floors", "Detailed painting & finishing scopes"];
+const categoryOrder = ["Homes & apartments", "Rooms & interior details", "Specialty & finishing", "Commercial", "Commercial coatings & facility work", "Project planning & access", "Decorative wall finishes", "Carpentry & floors", "Detailed painting & finishing scopes"];
 const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).map((word) => word.length > 3 && word.endsWith("s") && !word.endsWith("ss") ? word.slice(0, -1) : word).join(" ");
 
 function ProjectCard({ project }: { project: Project }) {

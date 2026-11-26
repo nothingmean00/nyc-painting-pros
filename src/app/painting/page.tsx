@@ -1,5 +1,6 @@
 import { withRouteSocial } from "@/lib/metadata";
 import { detailMoneyPages } from "@/lib/detail-content";
+import { coatingOffers } from "@/lib/coating-offers";
 import type { Metadata } from "next";
 import { ProjectFinder } from "@/components/ProjectFinder";
 import { PageHero } from "@/components/PageHero";
@@ -16,6 +17,7 @@ export const metadata: Metadata = withRouteSocial({
 }, "/painting");
 
 const groups = [
+  { title: "Commercial coatings & facility work", slugs: coatingOffers.map(offer => offer.projectSlug) },
   { title: "Detailed painting & finishing scopes", slugs: detailMoneyPages.map((page) => page.slug) },
   {
     title: "Project planning & access",
@@ -51,7 +53,6 @@ const groups = [
     slugs: [
       "wallpaper-removal-nyc",
       "wallpaper-installation-nyc",
-      "water-stain-repainting-nyc",
       "plaster-wall-repair-painting-nyc",
       "kitchen-cabinet-painting-nyc",
       "cabinet-refinishing-cost-nyc",

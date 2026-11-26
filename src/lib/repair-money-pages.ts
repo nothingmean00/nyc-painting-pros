@@ -1,14 +1,16 @@
 import type { MoneyPage } from "./money-pages";
+import { blogImages } from "./blog-images";
 export const repairMoneyPages: MoneyPage[] = [
   {
-    slug: "water-stain-repainting-nyc", keyword: "water stain repainting NYC", icon: "roller",
-    title: "Water-Stain Repainting NYC | After Leak & Surface Repairs",
+    slug: "water-stain-repainting-nyc", updated: "2026-11-16", intakeService: "Water-damage surface restoration", photo: blogImages["water-stain-returns-after-painting"], keyword: "water stain repainting NYC", icon: "roller",
+    title: "Water-Damage Surface Restoration NYC | Repairs & Repainting",
     description: "Repaint stained NYC walls and ceilings after the moisture source and damaged material are addressed. Define stain treatment, repairs, and full finish boundaries.",
-    h1: "Water-stain repainting in NYC",
+    h1: "Water-damage surface repairs & repainting in NYC",
     lede: "Finish the repair properly: a suitable surface, targeted stain treatment, and a clearly defined repaint area.",
     intro: ["Once a leak or other moisture source has been addressed, the visible wall or ceiling may still need repair, stain treatment, and a complete finish coat. We scope that decorative stage with the repair history and existing surface condition in view.", "Send dated photographs, the location of the stain, and information about the work already completed. An active leak, wet material, or unresolved substrate problem needs the appropriate assessment before repainting. Stain-blocking paint products are not a substitute for fixing the cause."],
     scope: { heading: "Define the post-repair finishing work", items: ["Review of the reported source repair and affected surface", "Confirmation of prerequisites before decorative work", "Specified localized wall or ceiling repairs", "Stain-treatment system appropriate to the condition", "Primer and finish compatibility review", "Agreed full-wall, ceiling-plane, or touchup boundaries", "Protection of surrounding finishes and furnishings", "Completion photographs and product record"] },
     sections: [
+      { h2: "Surface restoration, with a clear boundary", body: "This inquiry covers the defined wall and ceiling repair, stain treatment and repainting after condition prerequisites are addressed. Water extraction, drying, leak repair, mold remediation and emergency response are separate services. Scope and the proposed contractor are confirmed before quoting; available photos and repair records help establish what remains to review." },
       { h2: "Start after the cause has been addressed", body: "Tell us who repaired the leak or other source and whether any material replacement or further assessment remains. The decorative schedule should follow those prerequisites. Plumbing, roofing, remediation, and structural repairs are separate scopes; a painting estimate should not imply they have been performed or are unnecessary." },
       { h2: "Treat remaining discoloration with a defined system", body: "Stain-blocking primers have specific uses and limitations. KILZ RESTORATION identifies water stains among its applications and describes checking for bleed-through before completing the finish. The proposed product should match the assessed condition and substrate. We distinguish this coating stage from repair of the moisture source." },
       { h2: "Choose the final finish boundary", body: "A small treated patch can remain visible because of color, texture, or sheen differences around it. Discuss whether a local touchup meets your expectations or whether the entire wall or continuous ceiling plane should be coated. Mark the agreed boundaries, particularly in an open-plan apartment where rooms share one ceiling." },

@@ -8,6 +8,8 @@ import { CallLink } from "@/components/CallLink";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs } from "@/lib/schema";
 import { site, services } from "@/lib/site";
+import { validEstimateService } from "@/lib/estimate-services";
+import { coatingOffers } from "@/lib/coating-offers";
 
 export const metadata: Metadata = withRouteSocial({
   title: "Contact & Free Estimate",
@@ -24,7 +26,10 @@ export default async function ContactPage({
   const query = await searchParams;
   const rawBrief = query.projectBrief;
   const project = typeof query.project === "string" ? getMoneyPage(query.project) : undefined;
-  const selectedService = services.find((service) => service.slug === (query.service ?? project?.relatedServices[0]))?.name ?? "";
+  const requestedService = typeof query.service === "string" ? query.service : "";
+  const selectedService = services.find(service => service.slug === requestedService)?.name
+    ?? coatingOffers.find(offer => offer.slug === requestedService)?.name
+    ?? (project?.intakeService && validEstimateService(project.intakeService) ? project.intakeService : services.find(service => service.slug === project?.relatedServices[0])?.name ?? "");
   const projectBrief = (Array.isArray(rawBrief) ? rawBrief[0] : rawBrief)
     ?.replace(/[<>]/g, "")
     .slice(0, 1600) ?? (project ? `Project: ${project.h1}` : "");

@@ -7,11 +7,12 @@ import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs } from "@/lib/schema";
 import { services } from "@/lib/site";
+import { CoatingServices } from "@/components/CoatingServices";
 
 export const metadata: Metadata = withRouteSocial({
-  title: "Painting, Wallpaper & Wall Finish Services in NYC",
+  title: "Painting, Coatings & Wall Finish Services in NYC",
   description:
-    "Explore NYC painting, wallpaper installation, decorative wall finishes, cabinet refinishing, repairs, and property turnover programs. Request a detailed estimate.",
+    "Explore NYC painting, wall finishes, epoxy floors, metal and masonry coatings, ceiling restoration and specialist coating inquiries. Review the scope before quoting.",
   alternates: { canonical: "/services" },
 }, "/services");
 
@@ -26,8 +27,8 @@ export default function ServicesIndex() {
       />
       <PageHero
         eyebrow="Our services"
-        title="Painting and wall finishes for every NYC space"
-        subtitle="Interior and exterior painting, wallpaper, decorative finishes, repairs, cabinetry, and repeatable turnover scopes — planned around the surface and the building."
+        title="Painting, coatings and wall finishes for NYC"
+        subtitle="Interior and exterior painting, wallpaper, cabinetry, repairs and commercial coating inquiries — planned around the surface, specification and building."
         crumbs={[
           { name: "Home", path: "/" },
           { name: "Services", path: "/services" },
@@ -61,6 +62,7 @@ export default function ServicesIndex() {
           })}
         </div>
       </section>
+      <CoatingServices />
       <CTASection />
       <div className="h-20" />
     </>

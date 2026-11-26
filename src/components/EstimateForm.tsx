@@ -4,7 +4,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { track } from "@vercel/analytics";
 import { Icon } from "./Icons";
-import { services, site } from "@/lib/site";
+import { site } from "@/lib/site";
+import { estimateServices, validEstimateService } from "@/lib/estimate-services";
+import { getCoatingOffer } from "@/lib/coating-offers";
 
 import { ProjectPhotoPicker } from "./ProjectPhotoPicker";
 import type { ProjectPhoto } from "@/lib/project-photos";
@@ -46,7 +48,8 @@ export function EstimateForm({
   const started = useRef(false);
   const blockedFields = useRef(new Set<string>());
   const [projectBrief, setProjectBrief] = useState(defaultDetails);
-  const [selectedService, setSelectedService] = useState(services.some((service) => service.name === defaultService) ? defaultService : "");
+  const [selectedService, setSelectedService] = useState(() => validEstimateService(defaultService) ? defaultService : "");
+  const coatingOffer = getCoatingOffer(selectedService);
   const [photos, setPhotos] = useState<ProjectPhoto[]>([]);
   const [photosBusy, setPhotosBusy] = useState(false);
   const confirmation = useRef<HTMLDivElement>(null);
@@ -141,7 +144,7 @@ export function EstimateForm({
       }
       // Conversion event — see which pages/services actually produce leads.
       trackEstimate("estimate_submitted", {
-        service: services.find((service) => service.name === data.service)?.name ?? "Other",
+        service: typeof data.service === "string" && validEstimateService(data.service) ? data.service : "Other",
       });
       setStatus("sent");
     } catch {
@@ -258,9 +261,9 @@ export function EstimateForm({
           <option value="" disabled>
             Select a service…
           </option>
-          {services.map((s) => (
-            <option key={s.slug} value={s.name}>
-              {s.name}
+          {estimateServices.map((name) => (
+            <option key={name} value={name}>
+              {name}
             </option>
           ))}
           <option value="Other">Not sure / something else</option>
@@ -284,12 +287,25 @@ export function EstimateForm({
           </label>
         </details>
       )}
+      <p role="status" className="sr-only">
+        {coatingOffer ? `Project details guidance is available for ${coatingOffer.name}.` : ""}
+      </p>
+      {coatingOffer && (
+        <div className="border-l-2 border-[var(--color-ink)] pl-4 text-sm leading-relaxed">
+          <p className="font-semibold">Helpful for this project</p>
+          <ul className="mt-2 list-disc space-y-1 pl-4">
+            {coatingOffer.questions.map((question) => <li key={question}>{question}</li>)}
+          </ul>
+          <p className="mt-3 text-[var(--color-muted)]">{coatingOffer.review}</p>
+          <p className="mt-2 text-[var(--color-muted)]">Add what you know in the project details. Scope and the proposed contractor are confirmed before quoting.</p>
+        </div>
+      )}
       <details open={defaultDetails ? true : undefined} className="rounded-none border border-[var(--color-line)] p-4">
       <summary className="cursor-pointer font-medium text-sm">Add project details or photos (optional)</summary>
       <div className="grid gap-4 pt-4">
       <label className="grid gap-1.5">
         <span className="text-sm font-medium">Tell us about the project (optional)</span>
-        <span className="text-sm text-[var(--color-muted)]">Include walls, ceilings or trim, repairs, whether the space is occupied, and your preferred dates. Approximate details are fine.</span>
+        <span className="text-sm text-[var(--color-muted)]">{coatingOffer ? "Include surfaces or assets, approximate quantities, current condition, any product specification, site access and preferred dates." : "Include walls, ceilings or trim, repairs, whether the space is occupied, and your preferred dates. Approximate details are fine."}</span>
         <textarea
           name="details"
           value={projectBrief}

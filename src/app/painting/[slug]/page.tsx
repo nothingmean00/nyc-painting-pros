@@ -2,6 +2,7 @@ import { NeighborhoodCoverage } from "@/components/NeighborhoodCoverage";
 import { ApartmentScopePlanner } from "@/components/ApartmentScopePlanner";
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { PageHero } from "@/components/PageHero";
 import { Icon } from "@/components/Icons";
@@ -14,7 +15,7 @@ import { faqSchema, breadcrumbs } from "@/lib/schema";
 import { moneyPages, getMoneyPage } from "@/lib/money-pages";
 import { site, services, areas } from "@/lib/site";
 import { conciseDescription, socialMetadata } from "@/lib/metadata";
-import { posts } from "@/lib/blog";
+import { posts, unsplash } from "@/lib/blog";
 
 export function generateStaticParams() {
   return moneyPages.map((p) => ({ slug: p.slug }));
@@ -89,6 +90,7 @@ export default async function MoneyPage({
         <a href="#project-scope" className="btn btn-ghost">What to include</a>
         <a href="#project-cost" className="btn btn-ghost">Planning costs</a>
       </nav>
+      {p.photo && <figure className="container-x mt-10"><div className="relative aspect-[2/1] overflow-hidden sm:aspect-[5/2]"><Image src={unsplash(p.photo.id, 1400)} alt={p.photo.alt} fill sizes="(max-width: 768px) 100vw, 1280px" className="object-cover" /></div><figcaption className="mt-2 text-xs text-[var(--color-muted)]">Stock photograph · illustrative, not a completed NYC Painting Pros project.</figcaption></figure>}
       <section className="container-x py-16 lg:py-24 grid lg:grid-cols-[1.5fr_1fr] gap-12 lg:gap-16 items-start">
         <article className="min-w-0">
           {/* Intro */}
@@ -257,7 +259,7 @@ export default async function MoneyPage({
 
         {/* Sticky sidebar */}
         <aside className="lg:sticky lg:top-28 space-y-6">
-          <EstimateForm key={p.slug} compact defaultService={primaryService?.name} defaultDetails={`Project: ${p.h1}`} />
+          <EstimateForm key={p.slug} compact defaultService={p.intakeService ?? primaryService?.name} defaultDetails={`Project: ${p.h1}`} />
           <div className="card p-6">
             <h3 className="font-semibold">Why choose NYC Painting Pros</h3>
             <ul className="mt-3 space-y-2 text-sm">

@@ -4,6 +4,7 @@ import { blogImages, type BlogPhoto } from "./blog-images";
 import { novemberProjectPosts } from "./november-project-content";
 import { detailPosts } from "./detail-content";
 import { railingPosts } from "./railing-content";
+import { coatingPosts } from "./coating-posts";
 import { officeTurnoverPosts } from "./office-turnover-content";
 // ===========================================================================
 // Blog content. Each post is long-form and genuinely useful (SEO + trust).
@@ -57,6 +58,7 @@ export const posts: Post[] = [
   ...november30Posts,
   ...november24Posts,
   ...novemberProjectPosts,
+  ...coatingPosts,
   ...detailPosts,
   ...railingPosts,
   ...officeTurnoverPosts,

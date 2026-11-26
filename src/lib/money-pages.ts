@@ -4,6 +4,8 @@ import { detailMoneyPages } from "./detail-content";
 import { novemberProjectPages } from "./november-project-content";
 import { railingPages } from "./railing-content";
 import { smallRoomBudget, smallDrywallPatchBudget } from "./lead-budget-ranges";
+import { coatingMoneyPages } from "./coating-money-pages";
+import type { BlogPhoto } from "./blog-images";
 // ===========================================================================
 // "Money pages" — high commercial-intent landing pages built to capture NYC
 // painting search. Each entry is intentionally deep (unique intro, scope, two
@@ -23,6 +25,8 @@ import { projectMoneyPages } from "./project-money-pages";
 import { repairMoneyPages } from "./repair-money-pages";
 
 export type MoneyPage = {
+  intakeService?: string;
+  photo?: BlogPhoto;
   updated?: string;
   slug: string;
   keyword: string;
@@ -51,6 +55,7 @@ export const moneyPages: MoneyPage[] = [
   ...november30Pages,
   ...november24Pages,
   ...novemberProjectPages,
+  ...coatingMoneyPages,
   ...detailMoneyPages,
   ...railingPages,
   ...officeTurnoverMoneyPages,

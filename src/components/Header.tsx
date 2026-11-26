@@ -135,6 +135,7 @@ export function Header() {
               ))}
             </div>
             <div className="mt-4 flex flex-col gap-3">
+              <Link href="/services#coatings" onClick={() => setOpen(false)} className="py-3 text-sm font-semibold underline underline-offset-4">Commercial coatings &amp; specialist finishes</Link>
               <CallLink placement="mobile-menu" className="btn btn-ghost w-full" onClick={() => setOpen(false)}><Phone className="size-4" aria-hidden="true" />Call our team</CallLink>
               <a href={`mailto:${site.email}`} className="btn btn-dark w-full">
                 Email our team
