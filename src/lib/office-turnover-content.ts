@@ -63,7 +63,7 @@ export const officeTurnoverPosts: Post[] = [{
   author: "NYC Painting Pros Team",
   cover: { id: "photo-1497366811353-6870744d04b2", alt: "Office interior illustrating a commercial painting planning guide" },
   relatedPages: ["office-move-out-painting-nyc", "office-painting-nyc"],
-  references,
+  references: [...references, { label: "NYC Moving Pros: office decommissioning and furniture removal before painting", href: "https://nycmovingpros.com/office-decommissioning" }],
   intro: [
     "An office move-out repaint can stall because the walls are still blocked, the approved color is unclear, or another contractor has not removed the wall-mounted equipment. Start with a responsibility list so painting occupies a defined place in the move rather than becoming the last unresolved task.",
     "This checklist covers the decorative work and its handoffs. Have the appropriate adviser resolve lease questions and ask the property manager to confirm the expected painting condition. Do not treat a painter's estimate as a determination of what your lease requires.",
