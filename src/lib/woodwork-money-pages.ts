@@ -25,7 +25,7 @@ export const woodworkMoneyPages: MoneyPage[] = [
     planningLinks: [{ label: "Doors sticking after painting: what to check", href: "/blog/doors-sticking-after-painting" }],
     references: [{ label: "Sherwin-Williams: paint blocking", href: "https://www.sherwin-williams.com/en-us/project-center/maintenance-repair/how-to-fix-paint-blocking" }],
     relatedServices: ["interior-painting"], relatedAreas: ["manhattan", "brooklyn", "queens"],
-    relatedPages: ["interior-trim-painting-nyc", "closet-painting-nyc", "apartment-painting-nyc"]
+    relatedPages: ["interior-french-door-painting-nyc", "interior-trim-painting-nyc", "closet-painting-nyc", "apartment-painting-nyc"]
   },
   {
     slug: "closet-painting-nyc", keyword: "closet painting NYC", icon: "roller",

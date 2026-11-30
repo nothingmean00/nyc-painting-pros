@@ -102,6 +102,6 @@ export const roomMoneyPages: MoneyPage[] = [
     ],
     planningLinks: [{ label: "Choosing trim paint and return-to-use timing", href: "/blog/trim-paint-finish-and-return-to-use" }],
     relatedServices: ["interior-painting"], relatedAreas: ["manhattan", "brooklyn", "queens"],
-    relatedPages: ["trim-molding-installation-nyc", "pre-war-apartment-painting-nyc", "apartment-painting-nyc"]
+    relatedPages: ["stained-wood-trim-painting-nyc", "trim-molding-installation-nyc", "pre-war-apartment-painting-nyc", "apartment-painting-nyc"]
   }
 ];

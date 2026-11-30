@@ -1,3 +1,4 @@
+import { november30Pages } from "./november30-content";
 import { november24Pages } from "./november24-content";
 import { detailMoneyPages } from "./detail-content";
 import { novemberProjectPages } from "./november-project-content";
@@ -47,6 +48,7 @@ export type MoneyPage = {
 };
 
 export const moneyPages: MoneyPage[] = [
+  ...november30Pages,
   ...november24Pages,
   ...novemberProjectPages,
   ...detailMoneyPages,
@@ -1350,7 +1352,7 @@ export const moneyPages: MoneyPage[] = [
     ],
     relatedServices: ["decorative-finishes", "wallpaper-installation", "interior-painting"],
     relatedAreas: ["manhattan", "brooklyn", "queens"],
-    relatedPages: ["apartment-painting-nyc", "interior-painting-brooklyn"],
+    relatedPages: ["two-tone-wall-painting-nyc", "apartment-painting-nyc", "interior-painting-brooklyn"],
   },
 
   // 16 — TIER 1 -----------------------------------------------------------

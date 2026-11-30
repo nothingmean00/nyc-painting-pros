@@ -3768,5 +3768,307 @@
     },
     "deployment": "dpl_BLgPHqje32A56y3TpV83XhiChzp1",
     "verifiedLiveAt": "2026-11-24T15:30:19.871Z"
-  }
+  },
+  "weeklyRuns": [
+    {
+      "week": "2026-11-30/2026-12-06",
+      "owner": "nyc-painting-pros-autonomous-growth",
+      "job": "C:/Portfolio/seo-agency/jobs/nyc-painting-pros-autonomous-growth-2026-11-30.json",
+      "startedAt": "2026-11-30T17:19:56.901Z",
+      "state": "validated",
+      "target": {
+        "money": 3,
+        "blog": 3
+      },
+      "delivered": {
+        "money": [],
+        "blog": []
+      },
+      "remaining": {
+        "money": 3,
+        "blog": 3
+      },
+      "items": [
+        {
+          "id": "nycpaintingpros.com-2026-11-30-stained-wood-trim-painting-nyc",
+          "type": "money",
+          "slug": "stained-wood-trim-painting-nyc",
+          "intent": "Convert clear-finished trim to opaque paint: retained wood boundaries, adhesion/stain-blocking review, grain acceptance.",
+          "url": "https://www.nycpaintingpros.com/painting/stained-wood-trim-painting-nyc",
+          "status": "reserved",
+          "owner": "nyc-painting-pros-autonomous-growth",
+          "reservedAt": "2026-11-30T17:19:56.901Z",
+          "baseline": "New URL; no measured page baseline"
+        },
+        {
+          "id": "nycpaintingpros.com-2026-11-30-paint-or-keep-stained-wood-trim",
+          "type": "blog",
+          "slug": "paint-or-keep-stained-wood-trim",
+          "intent": "Convert clear-finished trim to opaque paint: retained wood boundaries, adhesion/stain-blocking review, grain acceptance.",
+          "url": "https://www.nycpaintingpros.com/blog/paint-or-keep-stained-wood-trim",
+          "status": "reserved",
+          "owner": "nyc-painting-pros-autonomous-growth",
+          "reservedAt": "2026-11-30T17:19:56.901Z",
+          "baseline": "New URL; no measured page baseline"
+        },
+        {
+          "id": "nycpaintingpros.com-2026-11-30-interior-french-door-painting-nyc",
+          "type": "money",
+          "slug": "interior-french-door-painting-nyc",
+          "intent": "Estimate glazed interior door leaves by pane count, both faces and glazing protection, distinct from generic door operation.",
+          "url": "https://www.nycpaintingpros.com/painting/interior-french-door-painting-nyc",
+          "status": "reserved",
+          "owner": "nyc-painting-pros-autonomous-growth",
+          "reservedAt": "2026-11-30T17:19:56.901Z",
+          "baseline": "New URL; no measured page baseline"
+        },
+        {
+          "id": "nycpaintingpros.com-2026-11-30-french-door-painting-pane-count-checklist",
+          "type": "blog",
+          "slug": "french-door-painting-pane-count-checklist",
+          "intent": "Estimate glazed interior door leaves by pane count, both faces and glazing protection, distinct from generic door operation.",
+          "url": "https://www.nycpaintingpros.com/blog/french-door-painting-pane-count-checklist",
+          "status": "reserved",
+          "owner": "nyc-painting-pros-autonomous-growth",
+          "reservedAt": "2026-11-30T17:19:56.901Z",
+          "baseline": "New URL; no measured page baseline"
+        },
+        {
+          "id": "nycpaintingpros.com-2026-11-30-two-tone-wall-painting-nyc",
+          "type": "money",
+          "slug": "two-tone-wall-painting-nyc",
+          "intent": "Paint two fields on one wall: approve dividing line, level versus architectural references, corners and openings.",
+          "url": "https://www.nycpaintingpros.com/painting/two-tone-wall-painting-nyc",
+          "status": "reserved",
+          "owner": "nyc-painting-pros-autonomous-growth",
+          "reservedAt": "2026-11-30T17:19:56.901Z",
+          "baseline": "New URL; no measured page baseline"
+        },
+        {
+          "id": "nycpaintingpros.com-2026-11-30-two-tone-wall-height-and-corner-layout",
+          "type": "blog",
+          "slug": "two-tone-wall-height-and-corner-layout",
+          "intent": "Paint two fields on one wall: approve dividing line, level versus architectural references, corners and openings.",
+          "url": "https://www.nycpaintingpros.com/blog/two-tone-wall-height-and-corner-layout",
+          "status": "reserved",
+          "owner": "nyc-painting-pros-autonomous-growth",
+          "reservedAt": "2026-11-30T17:19:56.901Z",
+          "baseline": "New URL; no measured page baseline"
+        }
+      ],
+      "updatedAt": "2026-11-30T17:27:57.523Z",
+      "evidenceFiles": [
+        "C:/Portfolio/seo-agency/evidence/2026-11-30-analyst/nycpaintingpros.com-28.json",
+        "C:/Portfolio/seo-agency/evidence/2026-11-30-analyst/nycpaintingpros.com-90.json"
+      ],
+      "evidenceUse": "28-day cost guide 15 clicks/1450 impressions; apartment 1/385; painted-bookshelves 9/603 support apartment/woodwork decision assistance. 90-day cost guide 15/1872. New intents are qualitative adjacent hypotheses, not measured demand. Reporting lag/finality, overlapping windows, suppressed rows and unknown qualified conversions prohibit trend/causal claims.",
+      "rejectedCandidates": "Analyst color approval, hardware and artwork coordination overlap existing scope preparation; no standalone service invented.",
+      "validation": {
+        "install": "npm ci --ignore-scripts passed",
+        "lint": "PASS",
+        "typecheck": "PASS",
+        "build": "PASS; 197 generated routes",
+        "isolatedTests": "17/17 PASS",
+        "local": {
+          "stage": "local",
+          "base": "http://localhost:3118",
+          "checkedAt": "2026-11-30T17:27:06.754Z",
+          "sitemapRoutes": 185,
+          "newUrls": 6,
+          "uniqueTitles": 6,
+          "uniqueDescriptions": 6,
+          "schemaCount": 12,
+          "incoming": {
+            "/painting/stained-wood-trim-painting-nyc": [
+              "/painting",
+              "/painting/wood-paneling-painting-nyc",
+              "/painting/interior-trim-painting-nyc",
+              "/painting/interior-door-painting-nyc",
+              "/services/interior-painting",
+              "/areas/manhattan",
+              "/blog/paint-or-keep-stained-wood-trim"
+            ],
+            "/blog/paint-or-keep-stained-wood-trim": [
+              "/blog",
+              "/painting/stained-wood-trim-painting-nyc",
+              "/painting/interior-trim-painting-nyc",
+              "/blog/paint-exposed-brick-wall-decision-checklist",
+              "/blog/window-trim-painting-scope-checklist",
+              "/blog/radiator-cover-painting-before-heating-season",
+              "/blog/paint-stair-risers-without-refinishing-treads",
+              "/blog/fitting-room-painting-store-reopening-checklist",
+              "/blog/doors-sticking-after-painting",
+              "/blog/repaint-or-refinish-kitchen-cabinets-nyc",
+              "/blog/prep-steps-professional-paint-job",
+              "/blog/matte-eggshell-satin-paint-finish-guide",
+              "/blog/park-slope-brownstone-painting-plan",
+              "/blog/williamsburg-office-painting-without-downtime"
+            ],
+            "/painting/interior-french-door-painting-nyc": [
+              "/painting",
+              "/painting/interior-window-trim-painting-nyc",
+              "/painting/interior-trim-painting-nyc",
+              "/painting/interior-door-painting-nyc",
+              "/services/interior-painting",
+              "/areas/manhattan",
+              "/blog/french-door-painting-pane-count-checklist"
+            ],
+            "/blog/french-door-painting-pane-count-checklist": [
+              "/blog",
+              "/painting/interior-french-door-painting-nyc",
+              "/painting/interior-door-painting-nyc",
+              "/blog/fitting-room-painting-store-reopening-checklist",
+              "/blog/doors-sticking-after-painting",
+              "/blog/closet-painting-shelves-and-storage-plan",
+              "/blog/repaint-or-refinish-kitchen-cabinets-nyc",
+              "/blog/prep-steps-professional-paint-job",
+              "/blog/matte-eggshell-satin-paint-finish-guide",
+              "/blog/park-slope-brownstone-painting-plan"
+            ],
+            "/painting/two-tone-wall-painting-nyc": [
+              "/painting",
+              "/painting/color-drenching-painting-nyc",
+              "/painting/wainscoting-painting-nyc",
+              "/painting/single-room-accent-wall-painting-nyc",
+              "/services/interior-painting",
+              "/areas/manhattan",
+              "/blog/two-tone-wall-height-and-corner-layout"
+            ],
+            "/blog/two-tone-wall-height-and-corner-layout": [
+              "/blog",
+              "/painting/two-tone-wall-painting-nyc",
+              "/painting/single-room-accent-wall-painting-nyc",
+              "/blog/color-drenching-room-surface-schedule",
+              "/blog/limewash-vs-regular-paint-apartment",
+              "/blog/paint-colors-small-nyc-apartment-feel-bigger",
+              "/blog/repaint-or-refinish-kitchen-cabinets-nyc"
+            ]
+          },
+          "viewports": [
+            {
+              "width": 390,
+              "path": "/painting/stained-wood-trim-painting-nyc",
+              "overflow": false,
+              "h1": "Stained wood trim painting in NYC",
+              "links": 60,
+              "screenshot": "work/screenshots/local-390-stained-wood-trim-painting-nyc.png"
+            },
+            {
+              "width": 390,
+              "path": "/blog/paint-or-keep-stained-wood-trim",
+              "overflow": false,
+              "h1": "Paint or Keep Stained Wood Trim? A Room Decision Worksheet",
+              "links": 67,
+              "screenshot": "work/screenshots/local-390-paint-or-keep-stained-wood-trim.png"
+            },
+            {
+              "width": 390,
+              "path": "/painting/interior-french-door-painting-nyc",
+              "overflow": false,
+              "h1": "Interior French door painting in NYC",
+              "links": 60,
+              "screenshot": "work/screenshots/local-390-interior-french-door-painting-nyc.png"
+            },
+            {
+              "width": 390,
+              "path": "/blog/french-door-painting-pane-count-checklist",
+              "overflow": false,
+              "h1": "French Door Painting Quotes: A Pane-Count Checklist",
+              "links": 67,
+              "screenshot": "work/screenshots/local-390-french-door-painting-pane-count-checklist.png"
+            },
+            {
+              "width": 390,
+              "path": "/painting/two-tone-wall-painting-nyc",
+              "overflow": false,
+              "h1": "Two-tone wall painting in NYC",
+              "links": 60,
+              "screenshot": "work/screenshots/local-390-two-tone-wall-painting-nyc.png"
+            },
+            {
+              "width": 390,
+              "path": "/blog/two-tone-wall-height-and-corner-layout",
+              "overflow": false,
+              "h1": "Two-Tone Walls: Choose the Height and Corner Layout First",
+              "links": 67,
+              "screenshot": "work/screenshots/local-390-two-tone-wall-height-and-corner-layout.png"
+            },
+            {
+              "width": 1440,
+              "path": "/painting/stained-wood-trim-painting-nyc",
+              "overflow": false,
+              "h1": "Stained wood trim painting in NYC",
+              "links": 60,
+              "screenshot": "work/screenshots/local-1440-stained-wood-trim-painting-nyc.png"
+            },
+            {
+              "width": 1440,
+              "path": "/blog/paint-or-keep-stained-wood-trim",
+              "overflow": false,
+              "h1": "Paint or Keep Stained Wood Trim? A Room Decision Worksheet",
+              "links": 67,
+              "screenshot": "work/screenshots/local-1440-paint-or-keep-stained-wood-trim.png"
+            },
+            {
+              "width": 1440,
+              "path": "/painting/interior-french-door-painting-nyc",
+              "overflow": false,
+              "h1": "Interior French door painting in NYC",
+              "links": 60,
+              "screenshot": "work/screenshots/local-1440-interior-french-door-painting-nyc.png"
+            },
+            {
+              "width": 1440,
+              "path": "/blog/french-door-painting-pane-count-checklist",
+              "overflow": false,
+              "h1": "French Door Painting Quotes: A Pane-Count Checklist",
+              "links": 67,
+              "screenshot": "work/screenshots/local-1440-french-door-painting-pane-count-checklist.png"
+            },
+            {
+              "width": 1440,
+              "path": "/painting/two-tone-wall-painting-nyc",
+              "overflow": false,
+              "h1": "Two-tone wall painting in NYC",
+              "links": 60,
+              "screenshot": "work/screenshots/local-1440-two-tone-wall-painting-nyc.png"
+            },
+            {
+              "width": 1440,
+              "path": "/blog/two-tone-wall-height-and-corner-layout",
+              "overflow": false,
+              "h1": "Two-Tone Walls: Choose the Height and Corner Layout First",
+              "links": 67,
+              "screenshot": "work/screenshots/local-1440-two-tone-wall-height-and-corner-layout.png"
+            }
+          ],
+          "prefills": [
+            {
+              "slug": "stained-wood-trim-painting-nyc",
+              "service": "Interior Painting",
+              "details": "Project: Stained wood trim painting in NYC"
+            },
+            {
+              "slug": "interior-french-door-painting-nyc",
+              "service": "Interior Painting",
+              "details": "Project: Interior French door painting in NYC"
+            },
+            {
+              "slug": "two-tone-wall-painting-nyc",
+              "service": "Interior Painting",
+              "details": "Project: Two-tone wall painting in NYC"
+            }
+          ],
+          "browserErrors": [],
+          "customerSubmissions": 0,
+          "result": "PASS"
+        },
+        "visualReview": "All 12 mobile/desktop screenshots inspected; no clipping/overlap",
+        "diffCheck": "PASS",
+        "customerSubmissions": 0
+      },
+      "commit": null,
+      "reviewDates": []
+    }
+  ]
 }
