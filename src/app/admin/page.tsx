@@ -4,6 +4,9 @@ import { AdminHeader } from "./AdminHeader";
 import { requireAdmin } from "@/lib/admin-auth";
 import { getJobTrackingSummary, nextActions } from "@/lib/job-tracking";
 import { formatQuoteTotal } from "@/lib/lead-sales";
+import { businessProfileWebsite, leadSources } from "@/lib/acquisition";
+import { getAcquisitionReport } from "@/lib/acquisition-report";
+import { recordOfflineIntakeAction } from "./actions";
 import {
   getIntakeStats,
   intakeStatuses,
@@ -36,7 +39,7 @@ function formatDate(value: string) {
 export default async function AdminPage({
   searchParams,
 }: {
-  searchParams: Promise<{ status?: string; q?: string }>;
+  searchParams: Promise<{ status?: string; q?: string; offline?: string }>;
 }) {
   await requireAdmin();
   const query = await searchParams;
@@ -48,6 +51,7 @@ export default async function AdminPage({
   let intakes: Awaited<ReturnType<typeof listIntakes>> = [];
   let stats = { total: 0, new: 0, contacted: 0, quoted: 0, won: 0 };
   let jobSummary: Awaited<ReturnType<typeof getJobTrackingSummary>> | null = null;
+  let acquisition: Awaited<ReturnType<typeof getAcquisitionReport>> | null = null;
   let storageError = "";
 
   if (configured) {
@@ -64,7 +68,12 @@ export default async function AdminPage({
   }
 
   const connected = configured && !storageError;
+  if (connected) {
+    try { acquisition = await getAcquisitionReport(); }
+    catch (error) { console.error("[admin] Could not load acquisition report:", error); }
+  }
   const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "America/New_York" }).format(new Date());
+  const inputClass = "h-10 w-full border border-slate-300 bg-white px-3 text-sm";
 
   return (
     <>
@@ -107,6 +116,65 @@ export default async function AdminPage({
           </section>
         ) : (
           <>
+            <section aria-label="Lead acquisition" className="mt-5 border border-slate-200 bg-white p-4">
+              <h2 className="text-sm font-semibold">Acquisition · leads received in the last 90 days</h2>
+              <p className="mt-1 text-sm text-slate-600">Customer-reported source takes precedence over browser attribution. The table shows recorded outcomes for this cohort.</p>
+              {acquisition === null ? <p className="mt-3 text-sm">Source report unavailable.</p> : acquisition.sources.length === 0 ? <p className="mt-3 text-sm">No active or closed leads in this period.</p> : (
+                <div className="mt-3 overflow-x-auto">
+                  <table className="w-full min-w-[40rem] text-left text-sm">
+                    <thead className="bg-slate-50 text-slate-600"><tr>
+                      {["Source", "Leads", "Qualified", "Quotes recorded", "Booked", "Collected", "Collected less direct costs"].map((label) => <th scope="col" key={label} className="p-2 font-medium">{label}</th>)}
+                    </tr></thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {acquisition.sources.map((row) => <tr key={row.source}>
+                        <th scope="row" className="p-2 font-medium">{row.label}</th>
+                        <td className="p-2">{row.leads}</td><td className="p-2">{row.qualified}</td>
+                        <td className="p-2">{row.quoted}</td><td className="p-2">{row.booked}</td>
+                        <td className="p-2">{formatQuoteTotal(Number(row.collected))}</td>
+                        <td className="p-2">{row.costed ? `${formatQuoteTotal(Number(row.contribution))} · ${row.costed} costed` : "—"}</td>
+                      </tr>)}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {Boolean(acquisition?.pages.length) && (
+                <details className="mt-4 border-t border-slate-200 pt-3">
+                  <summary className="cursor-pointer text-sm font-medium">Top first pages by inquiry count</summary>
+                  <ul className="mt-2 space-y-2 text-sm">
+                    {acquisition?.pages.map((row) => <li key={row.landingPage} className="break-words">
+                      <span className="font-medium">{row.landingPage}</span>
+                      <span className="text-slate-600"> · {row.leads} inquiries · {row.qualified} qualified · {row.booked} booked</span>
+                    </li>)}
+                  </ul>
+                </details>
+              )}
+              <details className="mt-4 border-t border-slate-200 pt-3">
+                <summary className="cursor-pointer text-sm font-medium">Google Business Profile and Search Console</summary>
+                <label className="mt-2 block text-sm">Website link for Google Business Profile
+                  <input readOnly value={businessProfileWebsite} className={inputClass} />
+                </label>
+                <p className="mt-2 text-sm text-slate-600">Use this tagged link in the profile’s Website field. For search clicks and impressions, use the last three months in <a className="underline" href="https://search.google.com/search-console/performance/search-analytics" rel="noreferrer" target="_blank">Search Console</a>.</p>
+              </details>
+            </section>
+            <details id="offline-intake" open={query.offline === "invalid" || undefined} className="mt-5 border border-slate-200 bg-white p-4">
+              <summary className="cursor-pointer text-sm font-semibold">Log a phone or email inquiry</summary>
+              <p className="mt-2 text-sm text-slate-600">Search for the customer first. On an existing lead, record how they heard about us. Logging an inquiry sends no email.</p>
+              {query.offline === "invalid" && <p role="alert" className="mt-3 text-sm text-rose-800">Enter a name, a service and at least one valid contact method.</p>}
+              <form action={recordOfflineIntakeAction} className="mt-3 grid gap-3 sm:grid-cols-2">
+                <input type="hidden" name="id" value={crypto.randomUUID()} />
+                <label className="text-sm">Received by<select name="channel" className={inputClass}><option value="phone">Phone</option><option value="email">Email</option></select></label>
+                <label className="text-sm">How did they hear about us?<select name="reportedSource" className={inputClass}>
+                  <option value="">Unknown</option>{Object.entries(leadSources).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select></label>
+                <label className="text-sm">Name<input name="name" required maxLength={110} className={inputClass} /></label>
+                <label className="text-sm">Service<input name="service" required maxLength={120} className={inputClass} /></label>
+                <label className="text-sm">Phone<input name="phone" type="tel" maxLength={60} className={inputClass} /></label>
+                <label className="text-sm">Email<input name="email" type="email" maxLength={254} className={inputClass} /></label>
+                <label className="text-sm">Neighborhood / ZIP<input name="location" maxLength={120} className={inputClass} /></label>
+                <label className="text-sm">Project details<textarea name="details" maxLength={5000} className="min-h-10 w-full border border-slate-300 p-2" /></label>
+                <button className="h-10 justify-self-start bg-slate-950 px-4 text-sm font-semibold text-white">Save inquiry</button>
+              </form>
+            </details>
             {jobSummary && (jobSummary.totals.tracked > 0 || jobSummary.accounts.length > 0) && (
               <section aria-label="Recorded job results" className="mt-5 border border-slate-200 bg-white p-4">
                 <h2 className="text-sm font-semibold">Recorded job results</h2>
@@ -182,7 +250,9 @@ export default async function AdminPage({
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-slate-100">
-                      {intakes.map((intake) => (
+                      {intakes.map((intake) => {
+                        const source = intake.reportedSource ?? intake.firstVisit?.source;
+                        return (
                         <tr key={intake.id} className="transition hover:bg-slate-50">
                           <td className="whitespace-nowrap px-5 py-4 text-slate-500">{formatDate(intake.createdAt)}</td>
                           <td className="px-5 py-4">
@@ -191,6 +261,7 @@ export default async function AdminPage({
                           </td>
                           <td className="max-w-64 px-5 py-4">
                             <div className="truncate">{intake.service}</div>
+                            {source && <div className="text-xs text-slate-500">{leadSources[source]}</div>}
                             {intake.account && <div className="text-xs text-slate-500">{intake.account}</div>}
                           </td>
                           <td className="px-5 py-4 text-slate-600">{intake.location}</td>
@@ -215,7 +286,8 @@ export default async function AdminPage({
                             </Link>
                           </td>
                         </tr>
-                      ))}
+                        );
+                      })}
                     </tbody>
                   </table>
                 </div>

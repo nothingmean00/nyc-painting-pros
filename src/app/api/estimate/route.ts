@@ -4,6 +4,7 @@ import { validateProjectPhotos } from "@/lib/validate-project-photos";
 import { site } from "@/lib/site";
 import { isLeadAIEnabled } from "@/lib/lead-mail-config";
 import { makeAutomaticEstimate, readWallEstimate } from "@/lib/automatic-estimate";
+import { parseFirstVisit, publicLandingPath, referrerOrigin } from "@/lib/acquisition";
 import {
   IntakeStorageError,
   markIntakeEmailDelivered,
@@ -21,6 +22,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 type Lead = {
+  firstVisit?: unknown;
   wallEstimate?: unknown;
   photos?: unknown;
   name?: string;
@@ -134,8 +136,8 @@ export async function POST(request: Request) {
   const location = (body.location ?? "").trim();
   const service = (body.service ?? "").trim();
   const details = (body.details ?? "").trim();
-  const page = (body.page ?? "").trim().slice(0, 300);
-  const referrer = (body.referrer ?? "").trim().slice(0, 300);
+  const page = publicLandingPath((body.page ?? "").split(/[?#]/, 1)[0]);
+  const referrer = referrerOrigin(body.referrer ?? "");
   const intakeId = UUID_RE.test(body.submissionId ?? "")
     ? body.submissionId!
     : crypto.randomUUID();
@@ -179,6 +181,7 @@ export async function POST(request: Request) {
       photos,
       sourcePage: page,
       referrer,
+      firstVisit: parseFirstVisit(body.firstVisit),
       ...(queueFirstReply && { queueFirstReply, initialMailSendAt }),
       ...(automaticQuote && { automaticQuote }),
     });

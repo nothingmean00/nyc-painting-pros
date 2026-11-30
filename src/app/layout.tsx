@@ -4,6 +4,7 @@ import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { PublicRouteChrome } from "@/components/PublicRouteChrome";
+import { AcquisitionCapture } from "@/components/AcquisitionCapture";
 import { JsonLd } from "@/components/JsonLd";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
@@ -85,6 +86,7 @@ export default function RootLayout({
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-none focus:bg-white focus:px-5 focus:py-3 focus:text-black focus:shadow-lg">Skip to content</a>
         <JsonLd data={[localBusiness(), websiteSchema()]} />
         <PublicRouteChrome>
+          <AcquisitionCapture />
           <Header />
         </PublicRouteChrome>
         <main id="main-content" tabIndex={-1}>{children}</main>

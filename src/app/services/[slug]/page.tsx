@@ -68,6 +68,7 @@ export default async function ServicePage({
         eyebrow="Our services"
         title={s.hero}
         subtitle={s.intro}
+        action={s.slug === "drywall-plaster-repair" ? { href: "#estimate", label: "Get a wall repair estimate" } : undefined}
         crumbs={[
           { name: "Home", path: "/" },
           { name: "Services", path: "/services" },
@@ -86,6 +87,18 @@ export default async function ServicePage({
               </li>
             ))}
           </ul>
+
+          {s.slug === "drywall-plaster-repair" && (
+            <section className="mt-10 border border-[var(--color-line)] bg-white p-6">
+              <h3 className="font-display text-2xl">Compare a patch with a full-wall repaint</h3>
+              <p className="mt-3 leading-relaxed text-[var(--color-muted)]">
+                Picture two openings left by an electrician. A patch-only estimate covers the damaged spots. A patch-and-paint estimate can also include repainting from corner to corner so the finish reads evenly in the room’s light. Send the opening sizes and photos, and tell us whether the electrician has released them for closure.
+              </p>
+              <Link href="/blog/painting-after-rewiring-wall-repair-handoff" className="mt-4 inline-block font-semibold text-[var(--color-green-600)] underline">
+                Read the checklist for wall repairs after electrical work
+              </Link>
+            </section>
+          )}
 
           <div className="editorial-note mt-12">
             <h3 className="font-display text-2xl">
@@ -117,7 +130,7 @@ export default async function ServicePage({
           )}
         </div>
 
-        <div className="lg:sticky lg:top-28 space-y-6">
+        <div id="estimate" className="scroll-mt-28 lg:sticky lg:top-28 space-y-6">
           <EstimateForm key={s.slug} compact defaultService={s.name} />
           <div className="card p-6">
             <h3 className="font-semibold">Available across NYC</h3>

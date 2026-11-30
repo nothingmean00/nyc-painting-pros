@@ -73,6 +73,7 @@ export default async function BlogPost({
     .map((slug) => getMoneyPage(slug))
     .filter((page): page is NonNullable<typeof page> => Boolean(page));
   const isCostGuide = p.slug === "how-much-does-it-cost-to-paint-an-apartment-nyc";
+  const estimateHref = relatedPaintingPages[0] ? `/contact?project=${relatedPaintingPages[0].slug}` : "/contact";
   const trail = [
     { name: "Home", path: "/" },
     { name: "Blog", path: "/blog" },
@@ -258,7 +259,7 @@ export default async function BlogPost({
                 </p>
               </div>
               <div className="flex gap-3 shrink-0">
-                <Link href="/contact" className="btn btn-primary">
+                <Link href={estimateHref} className="btn btn-primary">
                   Free estimate
                 </Link>
               </div>
@@ -304,7 +305,7 @@ export default async function BlogPost({
       </section>
 
       <NeighborhoodCoverage guide={p.slug} />
-      <CTASection href={relatedPaintingPages[0] ? `/contact?project=${relatedPaintingPages[0].slug}` : "/contact"} />
+      <CTASection href={estimateHref} />
       <div className="h-20" />
     </>
   );

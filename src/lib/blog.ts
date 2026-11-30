@@ -72,7 +72,7 @@ export const posts: Post[] = [
   "excerpt": "Compare studio, one-bedroom and two-bedroom planning allowances, then check walls, ceilings, prep, materials and access before requesting an itemized quote.",
   "category": "Cost & Planning",
   "date": "2026-05-28",
-  "updated": "2026-11-10",
+  "updated": "2026-11-29",
   "readMinutes": 8,
   "author": "NYC Painting Pros Team",
   "cover": {
@@ -81,6 +81,7 @@ export const posts: Post[] = [
   },
   "relatedPages": [
     "apartment-painting-nyc",
+    "move-in-apartment-painting-nyc",
     "co-op-condo-painting-nyc",
     "single-room-accent-wall-painting-nyc"
   ],
@@ -89,6 +90,12 @@ export const posts: Post[] = [
     "Choose the scope before using a number. A walls-only repaint, a full repaint and a repair-heavy project include different work. Confirm each room, surface, preparation task, material and access assumption in a written estimate."
   ],
   "blocks": [
+    {
+      "h2": "What to send to get a useful price",
+      "body": [
+        "For example, a customer with a vacant one-bedroom can ask for the bedroom and living room walls as the baseline and request ceilings and trim as separate options. Send room sizes, one wide photo per room, close-ups of any damage, and the earliest date the crew can get in. This gives the estimator enough to explain what changes the price and flag whether a walkthrough is needed."
+      ]
+    },
     {
       "h2": "The five things that drive your price",
       "body": [
@@ -409,7 +416,7 @@ export const posts: Post[] = [
     category: "NYC Living",
     date: "2026-03-22",
     updated: "2026-10-30",
-    relatedPages: ["co-op-condo-painting-nyc"],
+    relatedPages: ["co-op-condo-painting-nyc", "move-in-apartment-painting-nyc", "apartment-painting-nyc"],
     references: [{ label: "FirstService Residential: decoration and alteration procedures (page 4)", href: "https://learn.fsresidential.com/hubfs/Media/New%20York/First%20Edition/2024%20Q2%20First%20Edition.pdf" }],
     readMinutes: 5,
     author: "NYC Painting Pros Team",

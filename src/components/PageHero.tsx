@@ -5,11 +5,13 @@ export function PageHero({
   title,
   subtitle,
   crumbs,
+  action,
 }: {
   eyebrow?: string;
   title: string;
   subtitle?: string;
   crumbs: { name: string; path: string }[];
+  action?: { label: string; href: string };
 }) {
   return (
     <section className="border-b border-[var(--color-line)]">
@@ -37,6 +39,7 @@ export function PageHero({
             {subtitle}
           </p>
         )}
+        {action && <Link href={action.href} className="btn btn-primary mt-6">{action.label}</Link>}
       </div>
     </section>
   );

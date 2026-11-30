@@ -212,9 +212,9 @@ export const moneyPages: MoneyPage[] = [
   "keyword": "apartment painting NYC",
   "icon": "roller",
   "title": "Apartment Painters NYC | Compare Scope, Costs & Timing",
-  "description": "Plan an NYC apartment repaint: compare walls-only and full-room scopes, occupied-home logistics, prep and planning costs. Request a written estimate.",
+  "description": "Get an itemized NYC apartment painting estimate. Compare walls-only and full-room scopes and send photos, room sizes, and building requirements.",
   "h1": "Apartment painting in NYC",
-  "lede": "Studios, walk-ups, and high-rises across all five boroughs — with a written painting scope, room sequence, and access plan agreed before work begins.",
+  "lede": "Get a written estimate for a studio, co-op, condo, or rental repaint. Send the rooms, surfaces, and target dates so we can confirm what to price.",
   "intro": [
     "Choose the rooms and surfaces first, then compare the preparation and access plan. A vacant studio refresh and an occupied one-bedroom with ceilings, doors and damaged plaster need different scopes, even when their floor areas are similar.",
     "Start with the surfaces you want painted, the condition of the walls, and whether the apartment will be occupied. Your estimate should distinguish painting time from drying, ventilation, and the time needed before rooms return to normal use."
@@ -231,6 +231,10 @@ export const moneyPages: MoneyPage[] = [
     ]
   },
   "sections": [
+    {
+      "h2": "Two ways to scope a one-bedroom repaint",
+      "body": "For an example walls-only refresh, list the bedroom and living room walls, small nail-hole repairs, and protection for the floor and furniture. For a full-room repaint, list the ceilings, baseboards, doors, and closets separately, along with larger repairs or a significant color change. Ask for the second group as add-ons if you want to compare both prices on the same estimate."
+    },
     {
       "h2": "Painting an occupied apartment, the right way",
       "body": "Room-by-room work can reduce disruption when there is enough space to separate the work area from everyday activities. A studio, a single bathroom, extensive repairs, or limited ventilation can make that impractical. Agree on a room sequence and whether you need alternative arrangements before booking; staying overnight is not a guaranteed part of the service.",
@@ -2097,7 +2101,7 @@ export const moneyPages: MoneyPage[] = [
       "Move-in apartment painting in NYC for renters, co-op and condo owners. Coordinate access, COIs, colors and a clean handoff before furniture arrives.",
     h1: "Move-in apartment painting in NYC",
     lede:
-      "Use the empty-apartment window well: repair and repaint before the movers arrive, with building access, colors, drying time, and handoff planned around your move date.",
+      "Get a room-by-room painting estimate before the movers arrive. Send your key date, move date, photos, and building work hours so we can check the window.",
     intro: [
       "Painting before move-in is usually the cleanest and most efficient way to reset an NYC apartment. Empty rooms give the crew full access to walls, closets, ceilings, doors, and trim without repeatedly shifting furniture or working around unpacked boxes.",
       "The deadline matters as much as the finish. We work backward from your mover reservation, confirm building hours and Certificate of Insurance requirements, and separate must-finish rooms from optional scope so the apartment is ready when you need the keys.",
@@ -2114,6 +2118,10 @@ export const moneyPages: MoneyPage[] = [
       ],
     },
     sections: [
+      {
+        h2: "Send the three dates that determine the schedule",
+        body: "Tell us when you get the keys, the first day the building permits work, and when furniture arrives. If keys are available Tuesday and movers arrive Friday, for example, include the building’s work hours and the rooms that must be ready. We can price the priority rooms separately and confirm whether prep and drying fit before you book the crew.",
+      },
       {
         h2: "Schedule the paint around your NYC move",
         body:
@@ -2163,6 +2171,10 @@ export const moneyPages: MoneyPage[] = [
     relatedServices: ["interior-painting", "drywall-plaster-repair"],
     relatedAreas: ["manhattan", "brooklyn", "queens"],
     relatedPages: ["apartment-painting-nyc", "co-op-condo-painting-nyc", "move-out-apartment-painting-nyc"],
+    planningLinks: [
+      { href: "/blog/get-coop-board-approve-painting-project", label: "Get your building’s painting approval checklist" },
+      { href: "/blog/how-much-does-it-cost-to-paint-an-apartment-nyc", label: "Compare apartment painting costs by scope" },
+    ],
   },
   {
     slug: "move-out-apartment-painting-nyc",

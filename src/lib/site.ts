@@ -236,20 +236,23 @@ export const services = [
   {
     slug: "drywall-plaster-repair",
     name: "Drywall & Plaster Repair",
-    short: "Cracks, holes, and water damage repaired and blended into the surrounding finish.",
+    short: "Get a written estimate for drywall holes, damaged plaster, and repainting after repairs.",
     keyword: "drywall repair NYC",
     icon: "patch",
     hero: "Drywall and plaster repair prepared for a clean repaint",
     intro:
-      "Settling cracks, water stains, anchor holes, and damaged pre-war plaster need more than filler. We repair and feather the substrate, prime where needed, and repaint to blend with the surrounding surface.",
+      "Send one photo of the whole wall and one close-up of each damaged area. We’ll review the wall material, the size of the repair, and whether a touch-up or repainting the full wall makes sense.",
     bullets: [
-      "Pre-war plaster and lath restoration",
-      "Water-damage repair and stain-blocking primer",
-      "Hairline crack stabilization based on the underlying condition",
-      "Texture and skim matching for seamless blends",
-      "Primed and painted to minimize visible patching",
+      "Small anchor holes, surface damage, and drywall openings scoped by size and count",
+      "Plaster cracks and loose areas reviewed before repair",
+      "Surface finishing after a leak has been addressed and the wall is dry",
+      "Spot priming and a choice of touch-up or repainting to the corners",
     ],
     faqs: [
+      {
+        q: "What should I send for a wall repair estimate?",
+        a: "Send a full-wall photo and a close-up with a ruler or a common object for scale. Include the number of damaged areas, any existing paint information, and whether a leak or another trade needs to be addressed first.",
+      },
       {
         q: "Will the repaired area be noticeable after painting?",
         a: "Our goal is a repair that blends with the surrounding wall. We feather, sand, and prime the patch, then paint corner-to-corner where needed. Existing texture, sheen, fading, and active movement can affect how closely any repair matches.",

@@ -8,6 +8,8 @@ import { services, site } from "@/lib/site";
 
 import { ProjectPhotoPicker } from "./ProjectPhotoPicker";
 import type { ProjectPhoto } from "@/lib/project-photos";
+import { captureFirstVisit } from "@/lib/acquisition-client";
+import { referrerOrigin } from "@/lib/acquisition";
 
 type Status = "idle" | "submitting" | "sent" | "error";
 
@@ -88,11 +90,8 @@ export function EstimateForm({
       length: Number(data.wallLength), width: Number(data.wallWidth), height: Number(data.wallHeight),
       conditionsConfirmed: true,
     } : undefined;
-    const page =
-      typeof window !== "undefined"
-        ? `${window.location.pathname}${window.location.search}`
-        : "";
-    const referrer = typeof document !== "undefined" ? document.referrer : "";
+    const page = window.location.pathname;
+    const referrer = referrerOrigin(document.referrer);
     submissionId.current ??= crypto.randomUUID();
 
     try {
@@ -105,6 +104,7 @@ export function EstimateForm({
           wallEstimate,
           page,
           referrer,
+          firstVisit: captureFirstVisit(),
           submissionId: submissionId.current,
         }),
       });

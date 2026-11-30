@@ -14,6 +14,7 @@ import { JobTrackingPanel } from "../../JobTrackingPanel";
 import { LeadSalesPanel } from "../../LeadSalesPanel";
 import { updateIntakeAction } from "../../actions";
 import { requireAdmin } from "@/lib/admin-auth";
+import { leadSources, publicLandingPath, referrerOrigin } from "@/lib/acquisition";
 import {
   getIntake,
   intakeStatuses,
@@ -46,6 +47,8 @@ export default async function IntakeDetailPage({
   }
   const intake = await getIntake(id);
   if (!intake) notFound();
+  const landing = intake.firstVisit?.landingPage;
+  const sourcePage = publicLandingPath(intake.sourcePage.split(/[?#]/, 1)[0]);
 
   return (
     <>
@@ -79,7 +82,7 @@ export default async function IntakeDetailPage({
                 </div>
                 <div className="border-b border-slate-100 p-5">
                   <dt className="flex items-center gap-2 text-xs font-medium uppercase text-slate-500"><Mail className="size-4" /> Email</dt>
-                  <dd className="mt-2 break-all"><a href={`mailto:${intake.email}`} className="font-semibold text-emerald-700 hover:underline">{intake.email}</a></dd>
+                  <dd className="mt-2 break-all">{intake.email ? <a href={`mailto:${intake.email}`} className="font-semibold text-emerald-700 hover:underline">{intake.email}</a> : "Not provided"}</dd>
                 </div>
                 <div className="border-b border-slate-100 p-5 sm:border-b-0 sm:border-r">
                   <dt className="flex items-center gap-2 text-xs font-medium uppercase text-slate-500"><MapPin className="size-4" /> Neighborhood / ZIP</dt>
@@ -100,7 +103,7 @@ export default async function IntakeDetailPage({
             </section>
 
             <JobTrackingPanel intake={intake} notice={tracking} />
-            <LeadSalesPanel intake={intake} notice={sales} />
+            {intake.email && <LeadSalesPanel intake={intake} notice={sales} />}
 
             {intake.photoCount > 0 && <section className="border border-slate-200 bg-white p-5 sm:p-6">
               <h2 className="text-sm font-semibold">Project photos ({intake.photoCount})</h2>
@@ -121,15 +124,23 @@ export default async function IntakeDetailPage({
               <dl className="mt-4 grid gap-5 text-sm sm:grid-cols-2">
                 <div>
                   <dt className="text-xs font-medium uppercase text-slate-500">Source page</dt>
-                  <dd className="mt-2 break-all text-slate-700">{intake.sourcePage || "Unknown"}</dd>
+                  <dd className="mt-2 break-all text-slate-700">{sourcePage || (intake.sourcePage.startsWith("/") ? "Unknown" : intake.sourcePage) || "Unknown"}</dd>
                 </div>
                 <div>
                   <dt className="text-xs font-medium uppercase text-slate-500">Referrer</dt>
-                  <dd className="mt-2 break-all text-slate-700">{intake.referrer || "Direct / not provided"}</dd>
+                  <dd className="mt-2 break-all text-slate-700">{referrerOrigin(intake.referrer) || "Unknown"}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium uppercase text-slate-500">First page in this browser tab</dt>
+                  <dd className="mt-2 break-all text-slate-700">{landing ? <Link href={landing} className="underline">{landing}</Link> : "Unknown"}</dd>
+                </div>
+                <div>
+                  <dt className="text-xs font-medium uppercase text-slate-500">Source from first visit</dt>
+                  <dd className="mt-2 text-slate-700">{intake.firstVisit?.source ? leadSources[intake.firstVisit.source] : "Unknown"}</dd>
                 </div>
               </dl>
-              {intake.sourcePage.startsWith("/") && (
-                <a href={intake.sourcePage} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 hover:underline">
+              {sourcePage && (
+                <a href={sourcePage} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-emerald-700 hover:underline">
                   Open source page <ExternalLink className="size-4" />
                 </a>
               )}
@@ -149,6 +160,15 @@ export default async function IntakeDetailPage({
                 </select>
               </label>
               <p className="mt-2 text-xs text-slate-600">Mark the job won after the customer signs the agreement.</p>
+              <label className="mt-5 grid gap-2 text-sm font-medium text-slate-700">
+                How did the customer hear about us?
+                <select name="reportedSource" defaultValue={intake.reportedSource ?? ""} className="h-11 border border-slate-300 bg-white px-3 text-sm">
+                  <option value="">Unknown</option>{Object.entries(leadSources).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+              </label>
+              <label className="mt-4 flex items-center gap-2 text-sm text-slate-700">
+                <input type="checkbox" name="qualified" defaultChecked={intake.qualified} /> Scope and service area qualify
+              </label>
               <label className="mt-5 grid gap-2">
                 <span className="text-sm font-medium text-slate-700">Private notes</span>
                 <textarea

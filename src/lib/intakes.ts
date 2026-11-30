@@ -3,6 +3,7 @@ import "server-only";
 import type { ProjectPhoto } from "./project-photos";
 import type { QuoteDocument } from "./automatic-estimate";
 import { neon } from "@neondatabase/serverless";
+import { parseFirstVisit, parseLeadSource, type FirstVisit, type LeadSource } from "./acquisition";
 
 export const intakeStatuses = [
   "new",
@@ -31,6 +32,9 @@ export type Intake = {
   notes: string;
   emailDelivered: boolean;
   photoCount: number;
+  firstVisit: FirstVisit | null;
+  reportedSource: LeadSource | null;
+  qualified: boolean;
 };
 
 export type NewIntake = Pick<
@@ -50,6 +54,8 @@ export type NewIntake = Pick<
   automaticQuote?: QuoteDocument;
   initialMailSendAt?: string;
   sourceEmail?: { id: string; messageId: string | null; subject: string };
+  firstVisit?: FirstVisit | null;
+  reportedSource?: LeadSource | null;
 };
 
 type IntakeRow = {
@@ -68,6 +74,9 @@ type IntakeRow = {
   notes: string;
   email_delivered: boolean;
   photo_count?: number;
+  first_visit: unknown;
+  reported_source: string | null;
+  qualified: boolean;
 };
 
 type IntakeListRow = IntakeRow & {
@@ -129,6 +138,11 @@ async function ensureSchema() {
       `;
       await sql`ALTER TABLE estimate_intakes ADD COLUMN IF NOT EXISTS photos jsonb NOT NULL DEFAULT '[]'::jsonb`;
       await sql`ALTER TABLE estimate_intakes ADD COLUMN IF NOT EXISTS source_email jsonb`;
+      await sql`ALTER TABLE estimate_intakes
+        ADD COLUMN IF NOT EXISTS first_visit jsonb,
+        ADD COLUMN IF NOT EXISTS reported_source text,
+        ADD COLUMN IF NOT EXISTS qualified boolean NOT NULL DEFAULT false,
+        ADD COLUMN IF NOT EXISTS quoted_at timestamptz`;
       await sql`
         CREATE INDEX IF NOT EXISTS estimate_intakes_created_at_idx
         ON estimate_intakes (created_at DESC)
@@ -232,6 +246,9 @@ function mapIntake(row: IntakeRow): Intake {
     notes: row.notes,
     emailDelivered: row.email_delivered,
     photoCount: row.photo_count ?? 0,
+    firstVisit: parseFirstVisit(row.first_visit),
+    reportedSource: parseLeadSource(row.reported_source),
+    qualified: row.qualified ?? false,
   };
 }
 
@@ -241,15 +258,16 @@ export async function recordIntake(input: NewIntake) {
   const rows = (await sql`
     WITH inserted AS (
       INSERT INTO estimate_intakes (
-        id, name, phone, email, location, service, details, source_page, referrer, photos, source_email
+        id, name, phone, email, location, service, details, source_page, referrer, photos, source_email, first_visit, reported_source
       ) VALUES (
         ${input.id}, ${input.name}, ${input.phone}, ${input.email},
         ${input.location}, ${input.service}, ${input.details},
         ${input.sourcePage}, ${input.referrer}, ${JSON.stringify(input.photos ?? [])}::jsonb,
-        ${input.sourceEmail ? JSON.stringify(input.sourceEmail) : null}::jsonb
+        ${input.sourceEmail ? JSON.stringify(input.sourceEmail) : null}::jsonb,
+        ${input.firstVisit ? JSON.stringify(input.firstVisit) : null}::jsonb, ${input.reportedSource ?? null}
       )
       ON CONFLICT (id) DO NOTHING
-      RETURNING id, created_at, updated_at, name, phone, email, location, service, details, source_page, referrer, status, notes, email_delivered, jsonb_array_length(photos) AS photo_count
+      RETURNING id, created_at, updated_at, name, phone, email, location, service, details, source_page, referrer, status, notes, email_delivered, first_visit, reported_source, qualified, jsonb_array_length(photos) AS photo_count
     ), enrolled AS (
       INSERT INTO estimate_sales (intake_id, draft_version, approved_version)
       SELECT id, ${input.automaticQuote ? 1 : 0}, ${input.automaticQuote ? 1 : 0}
@@ -292,6 +310,7 @@ export async function listIntakes({
   const rows = (await sql`
     SELECT i.id, i.created_at, i.updated_at, i.name, i.phone, i.email, i.location, i.service, i.details,
       i.source_page, i.referrer, i.status, i.notes, i.email_delivered, jsonb_array_length(i.photos) AS photo_count,
+      i.first_visit, i.reported_source, i.qualified,
       coalesce(sales.owner, 'Malik') AS sales_owner,
       job.next_action, job.due_on::text, job.account,
       CASE
@@ -331,7 +350,7 @@ export async function getIntake(id: string) {
   await ensureSchema();
   const sql = getSql();
   const rows = (await sql`
-    SELECT id, created_at, updated_at, name, phone, email, location, service, details, source_page, referrer, status, notes, email_delivered, jsonb_array_length(photos) AS photo_count FROM estimate_intakes WHERE id = ${id} LIMIT 1
+    SELECT id, created_at, updated_at, name, phone, email, location, service, details, source_page, referrer, status, notes, email_delivered, first_visit, reported_source, qualified, jsonb_array_length(photos) AS photo_count FROM estimate_intakes WHERE id = ${id} LIMIT 1
   `) as IntakeRow[];
 
   return rows[0] ? mapIntake(rows[0]) : null;
@@ -363,18 +382,25 @@ export async function updateIntake({
   id,
   status,
   notes,
+  reportedSource,
+  qualified,
 }: {
   id: string;
   status: IntakeStatus;
   notes: string;
+  reportedSource?: LeadSource | null;
+  qualified?: boolean;
 }) {
   await ensureSchema();
   const sql = getSql();
   const rows = (await sql`
     UPDATE estimate_intakes
-    SET status = ${status}, notes = ${notes.slice(0, 5000)}, updated_at = now()
+    SET status = ${status}, notes = ${notes.slice(0, 5000)},
+      reported_source = CASE WHEN ${reportedSource !== undefined} THEN ${reportedSource ?? null} ELSE reported_source END,
+      quoted_at = CASE WHEN ${status} = 'quoted' OR status = 'quoted' THEN coalesce(quoted_at, now()) ELSE quoted_at END,
+      qualified = coalesce(${qualified ?? null}::boolean, qualified), updated_at = now()
     WHERE id = ${id}
-    RETURNING id, created_at, updated_at, name, phone, email, location, service, details, source_page, referrer, status, notes, email_delivered, jsonb_array_length(photos) AS photo_count
+    RETURNING id, created_at, updated_at, name, phone, email, location, service, details, source_page, referrer, status, notes, email_delivered, first_visit, reported_source, qualified, jsonb_array_length(photos) AS photo_count
   `) as IntakeRow[];
 
   return rows[0] ? mapIntake(rows[0]) : null;
