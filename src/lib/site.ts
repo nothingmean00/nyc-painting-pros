@@ -237,11 +237,11 @@ export const services = [
     slug: "drywall-plaster-repair",
     name: "Drywall & Plaster Repair",
     short: "Get a written estimate for drywall holes, damaged plaster, and repainting after repairs.",
-    keyword: "drywall repair NYC",
+    keyword: "drywall and plaster repair services NYC",
     icon: "patch",
     hero: "Drywall and plaster repair prepared for a clean repaint",
     intro:
-      "Send one photo of the whole wall and one close-up of each damaged area. We’ll review the wall material, the size of the repair, and whether a touch-up or repainting the full wall makes sense.",
+      "Choose the scope that matches your wall: a hole in Sheetrock, cracked prewar plaster, an uneven finish that needs skim coating, or repainting after a resolved leak. If the material is unknown, send a room view and a close-up of an already exposed edge. Include what caused the damage and any work still underway.",
     bullets: [
       "Small anchor holes, surface damage, and drywall openings scoped by size and count",
       "Plaster cracks and loose areas reviewed before repair",

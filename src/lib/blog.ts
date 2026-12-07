@@ -1,3 +1,4 @@
+import { repairGuides } from "./repair-library/catalog";
 import { november30Posts } from "./november30-content";
 import { november24Posts } from "./november24-content";
 import { blogImages, type BlogPhoto } from "./blog-images";
@@ -55,6 +56,7 @@ export function unsplash(id: string, w = 1200) {
 }
 
 export const posts: Post[] = [
+  ...repairGuides,
   ...november30Posts,
   ...november24Posts,
   ...novemberProjectPosts,

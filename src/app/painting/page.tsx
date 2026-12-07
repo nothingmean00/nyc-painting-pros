@@ -1,3 +1,4 @@
+import { repairProjects } from "@/lib/repair-library/catalog";
 import { withRouteSocial } from "@/lib/metadata";
 import { detailMoneyPages } from "@/lib/detail-content";
 import { coatingOffers } from "@/lib/coating-offers";
@@ -17,6 +18,7 @@ export const metadata: Metadata = withRouteSocial({
 }, "/painting");
 
 const groups = [
+  ...(repairProjects.length ? [{ title: "Wall and ceiling repairs", slugs: repairProjects.map(page => page.slug) }] : []),
   { title: "Commercial coatings & facility work", slugs: coatingOffers.map(offer => offer.projectSlug) },
   { title: "Detailed painting & finishing scopes", slugs: detailMoneyPages.map((page) => page.slug) },
   {

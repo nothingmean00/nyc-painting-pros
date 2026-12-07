@@ -1,3 +1,4 @@
+import { repairProjects } from "./repair-library/catalog";
 import { november30Pages } from "./november30-content";
 import { november24Pages } from "./november24-content";
 import { detailMoneyPages } from "./detail-content";
@@ -52,6 +53,7 @@ export type MoneyPage = {
 };
 
 export const moneyPages: MoneyPage[] = [
+  ...repairProjects,
   ...november30Pages,
   ...november24Pages,
   ...novemberProjectPages,
@@ -1437,72 +1439,45 @@ export const moneyPages: MoneyPage[] = [
   // 17 — TIER 1 -----------------------------------------------------------
   {
     slug: "drywall-repair-nyc",
+    updated: "2026-12-02",
     keyword: "drywall repair NYC",
     icon: "patch",
-    title: "Drywall & Sheetrock Repair NYC | Holes, Cracks & Water Damage",
-    description:
-      "Drywall and sheetrock repair in NYC — holes, cracks, water damage and anchor holes patched and painted to invisible. Careful prep and clean job sites. Free estimate.",
-    h1: "Drywall & sheetrock repair in NYC",
-    lede: "Holes, cracks, water stains, and anchor damage — repaired and painted so the patch disappears completely.",
+    title: "Drywall Repair NYC | Hole Patching, Sheetrock & Repainting",
+    description: "Compare NYC drywall repair scopes for anchor holes, seam damage and larger Sheetrock openings. See small-patch budgets and send photos for a written estimate.",
+    h1: "Drywall & Sheetrock repair in NYC",
+    lede: "Get a written estimate for the repair itself and the paint needed to blend it into the room.",
     intro: [
-      "A bad drywall patch is obvious forever — a raised lump, a visible ring, a texture that doesn't match. A proper one vanishes. The difference is in feathering, sanding, priming, and blending the repair into the surrounding wall so light hits it the same way.",
-      "From a doorknob hole to a ceiling soaked by an upstairs leak, we repair the substrate correctly and paint it to invisible, not just covered up.",
+      "Start with a photo of the entire wall and a close-up of the damage with something for scale. Include the room, the number of holes, the wall color if known, and whether another trade still needs access.",
+      "The damaged area and the paint area can be very different sizes. A small patch behind a TV may need only a local touch-up. On a long wall in strong window light, ask for a separate price to repaint from corner to corner.",
     ],
     scope: {
-      heading: "What drywall repair includes",
+      heading: "Which drywall repair do you need?",
       items: [
-        "Patching holes, dents, cracks and anchor damage",
-        "Water-damage repair and stain-blocking primer",
-        "Cutting in and replacing damaged drywall sections",
-        "Feathering and sanding for a flush, invisible blend",
-        "Texture matching where needed",
-        "Priming and painting the repair to disappear",
+        "Small anchor holes and fastener marks, counted by room",
+        "Impact holes or cutouts needing a board patch",
+        "Seams, corner beads and nail pops needing condition review",
+        "Surface finishing after a leak has been repaired and materials assessed",
+        "Primer, texture and final paint with an agreed stopping point",
       ],
     },
     sections: [
-      {
-        h2: "Repairs we handle every week",
-        body: "Most NYC drywall calls fall into a few buckets — and we fix all of them so they're undetectable once painted.",
-        bullets: [
-          "Doorknob and furniture holes",
-          "Settling and stress cracks at corners and seams",
-          "Water stains and ceiling damage from leaks above",
-          "Anchor, screw, and TV-mount holes",
-          "Popped nails and failing seam tape",
-        ],
-      },
-      {
-        h2: "Why the patch disappears",
-        body: "The secret is blending, not just filling. We feather each repair wider than the damage, sand it dead-flat, prime it (stain-blocking primer over any water marks), and paint corner-to-corner where needed so there's no halo, no flashing, and no texture mismatch.",
-      },
+      { h2: "Price one patch or group several repairs", body: "Group holes by wall rather than sending a single apartment-wide count. Four marks on one wall may share setup, primer and a finish coat. Four marks in four rooms can involve different colors, furniture protection and return visits." },
+      { h2: "When the opening was made by another trade", body: "Identify who made the opening, whether inspection is complete and which valves, panels or equipment need ongoing access. The closure detail must suit the original assembly. If plaster is visible at the edge, include that information so the estimator can review the right repair." },
     ],
     cost: {
-      intro: "Drywall repair is priced by the number and size of repairs:",
+      intro: "These are planning allowances for NYC Painting Pros estimates. The quote depends on the actual surface, access and agreed paint area.",
       rows: [
-        { item: "Small hole / few nail pops", range: smallDrywallPatchBudget },
-        { item: "Multiple patches (per room)", range: "$350 – $900" },
-        { item: "Water-damage / ceiling repair", range: "$500 – $2,000" },
-        { item: "Section replacement", range: "Quoted on inspection" },
+        { item: "Small hole or a few nail pops", range: smallDrywallPatchBudget },
+        { item: "Multiple patches in one room", range: "$350 – $900" },
+        { item: "Ceiling or post-leak finish work", range: "$500 – $2,000" },
+        { item: "Board section replacement", range: "Quoted after review" },
       ],
-      note: "Most repairs are bundled into a repaint at a lower combined cost. Standalone repairs get a free, itemized quote.",
+      note: "Ask whether the allowance ends at primer, includes a local touch-up or covers the entire wall. Compare estimates using the same finish boundary.",
     },
     faqs: [
-      {
-        q: "Will I be able to see the patch after painting?",
-        a: "No. We feather, sand, prime, and paint each repair — and paint corner-to-corner where needed — so it blends invisibly into the surrounding wall.",
-      },
-      {
-        q: "Can you fix water-damaged ceilings?",
-        a: "Yes. We repair the damaged drywall, seal stains with a stain-blocking primer so they don't bleed back through, and repaint to match. (If the leak is active, that needs fixing first.)",
-      },
-      {
-        q: "Do you repair plaster as well as drywall?",
-        a: "Both. Pre-war plaster and lath repair is a specialty of ours, alongside modern drywall and sheetrock.",
-      },
-      {
-        q: "Is it cheaper to repair during a repaint?",
-        a: "Usually, yes — combining repairs with a repaint avoids separate trip and setup charges, so the repair cost is lower than a standalone visit.",
-      },
+      { q: "Will the patch show after painting?", a: "Profile, texture, sheen and the age of the existing paint affect blending. Check a dry test from your usual viewing position and agree on a full-wall alternative if the local finish is visible." },
+      { q: "Can you finish a water-damaged wall?", a: "Request the decorative scope after the source has been repaired and the material has been assessed and released for finishing. Include any outstanding board replacement in the request." },
+      { q: "What if the wall is plaster?", a: "Send an image of an already exposed edge or the building record. Older apartments can contain both plaster and drywall. A plaster crack or loose area needs its own assessment." },
     ],
     relatedServices: ["drywall-plaster-repair", "interior-painting"],
     relatedAreas: ["manhattan", "brooklyn", "queens", "bronx"],

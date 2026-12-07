@@ -118,3 +118,61 @@ test('specialist inquiry name and notes reach private storage without sending em
     if (oldKey === undefined) delete process.env.RESEND_API_KEY; else process.env.RESEND_API_KEY = oldKey;
   }
 });
+
+test('repair release selects consistent article, project, sitemap and estimate destinations', () => {
+  const previous = process.env.REPAIR_LIBRARY_PREVIEW;
+  try {
+    for (const preview of [false, true]) {
+      process.env.REPAIR_LIBRARY_PREVIEW = preview ? '1' : '';
+      const load = loader();
+      const { repairClusters, repairGuides, repairProjects } = load('src/lib/repair-library/catalog.ts');
+      const { fieldNotes } = load('src/lib/repair-library/field-notes.ts');
+      const { openingGuideDetails } = load('src/lib/repair-library/opening-guides.ts');
+      const { getPost } = load('src/lib/blog.ts');
+      const { getMoneyPage } = load('src/lib/money-pages.ts');
+      const { validEstimateService } = load('src/lib/estimate-services.ts');
+      const urls = new Set(load('src/app/sitemap.ts').default().map(entry => new URL(entry.url).pathname));
+      const allGuideSlugs = new Set(repairClusters.flatMap(cluster => cluster.guides.map(guide => guide.slug)));
+      for (const slug of [...Object.keys(fieldNotes), ...Object.keys(openingGuideDetails)]) assert.ok(allGuideSlugs.has(slug), slug);
+      if (preview) {
+        assert.equal(repairProjects.length, 30);
+        assert.equal(repairGuides.length, 120);
+      }
+      const { longTailGroups } = load('src/lib/repair-library/long-tail/index.ts');
+      const newGuides = longTailGroups.flatMap(group => group.guides);
+      assert.equal(new Set(newGuides.map(guide => guide.slug)).size, 50);
+      for (const guide of newGuides) {
+        const post = getPost(guide.slug);
+        assert.ok(getMoneyPage(guide.project), guide.project);
+        assert.equal(urls.has('/blog/' + guide.slug), Boolean(post));
+        if (preview) assert.ok(post?.relatedPages.includes(guide.project), guide.slug);
+      }
+      for (const cluster of repairClusters) {
+        const released = Boolean(getMoneyPage(cluster.projects[0].slug));
+        for (const project of cluster.projects) {
+          const page = getMoneyPage(project.slug);
+          assert.equal(Boolean(page), released);
+          assert.equal(urls.has('/painting/' + project.slug), released);
+          if (page) {
+            assert.ok(validEstimateService(page.intakeService), page.slug);
+            for (const slug of page.relatedPages) assert.ok(getMoneyPage(slug), slug);
+          }
+        }
+        for (const guide of cluster.guides) {
+          const visible = released || Object.hasOwn(openingGuideDetails, guide.slug);
+          const post = getPost(guide.slug);
+          assert.equal(Boolean(post), visible);
+          assert.equal(urls.has('/blog/' + guide.slug), visible);
+          if (post) {
+            assert.ok(post.cover.photoId, guide.slug);
+            for (const slug of post.relatedPages) assert.ok(getMoneyPage(slug), slug);
+            assert.equal(post.relatedPages[0], Object.hasOwn(openingGuideDetails, guide.slug) ? cluster.parent : guide.project);
+          }
+        }
+      }
+    }
+  } finally {
+    if (previous === undefined) delete process.env.REPAIR_LIBRARY_PREVIEW;
+    else process.env.REPAIR_LIBRARY_PREVIEW = previous;
+  }
+});
