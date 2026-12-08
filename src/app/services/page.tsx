@@ -7,6 +7,7 @@ import { CTASection } from "@/components/CTASection";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs } from "@/lib/schema";
 import { services } from "@/lib/site";
+import { CommercialWallcovering } from "@/components/CommercialWallcovering";
 import { CoatingServices } from "@/components/CoatingServices";
 
 export const metadata: Metadata = withRouteSocial({
@@ -62,6 +63,7 @@ export default function ServicesIndex() {
           })}
         </div>
       </section>
+      <CommercialWallcovering />
       <CoatingServices />
       <CTASection />
       <div className="h-20" />

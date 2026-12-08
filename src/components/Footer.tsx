@@ -57,6 +57,7 @@ export function Footer() {
                 </Link>
               </li>
             ))}
+            <li><Link href="/services#commercial-wallcovering" className="hover:text-[var(--color-green-600)]">Commercial wallcovering &amp; graphics</Link></li>
             <li><Link href="/services#coatings" className="hover:text-[var(--color-green-600)]">Commercial coatings &amp; specialists</Link></li>
             <li>
               <Link

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Icon, type IconName } from "@/components/Icons";
+import { commercialWallcoveringCategory } from "@/lib/wallcovering-offers";
 
 type Project = { slug: string; title: string; description: string; keyword: string; icon: IconName };
 type Group = { title: string; projects: Project[] };
@@ -13,7 +14,7 @@ const mainSlugs = [
   "wallpaper-installation-nyc", "office-painting-nyc",
   "exterior-painting-nyc", "rental-turnover-painting-nyc",
 ];
-const categoryOrder = ["Homes & apartments", "Rooms & interior details", "Specialty & finishing", "Commercial", "Commercial coatings & facility work", "Project planning & access", "Decorative wall finishes", "Carpentry & floors", "Detailed painting & finishing scopes"];
+const categoryOrder = ["Homes & apartments", "Rooms & interior details", "Specialty & finishing", "Commercial", commercialWallcoveringCategory, "Commercial coatings & facility work", "Project planning & access", "Decorative wall finishes", "Carpentry & floors", "Detailed painting & finishing scopes"];
 const normalize = (value: string) => value.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).map((word) => word.length > 3 && word.endsWith("s") && !word.endsWith("ss") ? word.slice(0, -1) : word).join(" ");
 
 function ProjectCard({ project }: { project: Project }) {
@@ -44,10 +45,10 @@ export function ProjectFinder({ groups }: { groups: Group[] }) {
 
   return <section className="container-x py-8 sm:py-12" aria-label="Find a painting project">
     <div className="rounded-none border border-[var(--color-line)] bg-white p-5 sm:p-7">
-      <label htmlFor="project-search" className="block font-semibold text-lg">What needs painting?</label>
+      <label htmlFor="project-search" className="block font-semibold text-lg">What are you working on?</label>
       <p id="project-search-help" className="mt-1 text-sm text-[var(--color-muted)]">Search by room, surface or neighborhood, or choose a category below.</p>
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <input id="project-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} aria-describedby="project-search-help" aria-controls="project-results" placeholder="Try apartment, cabinets or Brooklyn" className="w-full sm:flex-1 min-w-0 rounded-none border border-[var(--color-line)] px-4 py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-green-600)]" />
+        <input id="project-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} aria-describedby="project-search-help" aria-controls="project-results" placeholder="Try cabinets, wall graphics or Brooklyn" className="w-full sm:flex-1 min-w-0 rounded-none border border-[var(--color-line)] px-4 py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-green-600)]" />
         {(query || category !== "All projects") && <button type="button" onClick={reset} className="min-h-11 px-3 text-sm font-semibold underline underline-offset-4">Clear search & filters</button>}
       </div>
       <fieldset className="mt-6">

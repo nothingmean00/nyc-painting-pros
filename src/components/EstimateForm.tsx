@@ -7,6 +7,7 @@ import { Icon } from "./Icons";
 import { site } from "@/lib/site";
 import { estimateServices, validEstimateService } from "@/lib/estimate-services";
 import { getCoatingOffer } from "@/lib/coating-offers";
+import { getWallcoveringOffer } from "@/lib/wallcovering-offers";
 
 import { ProjectPhotoPicker } from "./ProjectPhotoPicker";
 import type { ProjectPhoto } from "@/lib/project-photos";
@@ -49,7 +50,8 @@ export function EstimateForm({
   const blockedFields = useRef(new Set<string>());
   const [projectBrief, setProjectBrief] = useState(defaultDetails);
   const [selectedService, setSelectedService] = useState(() => validEstimateService(defaultService) ? defaultService : "");
-  const coatingOffer = getCoatingOffer(selectedService);
+  const wallcoveringOffer = getWallcoveringOffer(selectedService);
+  const specialistOffer = wallcoveringOffer ?? getCoatingOffer(selectedService);
   const [photos, setPhotos] = useState<ProjectPhoto[]>([]);
   const [photosBusy, setPhotosBusy] = useState(false);
   const confirmation = useRef<HTMLDivElement>(null);
@@ -288,15 +290,15 @@ export function EstimateForm({
         </details>
       )}
       <p role="status" className="sr-only">
-        {coatingOffer ? `Project details guidance is available for ${coatingOffer.name}.` : ""}
+        {specialistOffer ? `Project details guidance is available for ${specialistOffer.name}.` : ""}
       </p>
-      {coatingOffer && (
+      {specialistOffer && (
         <div className="border-l-2 border-[var(--color-ink)] pl-4 text-sm leading-relaxed">
           <p className="font-semibold">Helpful for this project</p>
           <ul className="mt-2 list-disc space-y-1 pl-4">
-            {coatingOffer.questions.map((question) => <li key={question}>{question}</li>)}
+            {specialistOffer.questions.map((question) => <li key={question}>{question}</li>)}
           </ul>
-          <p className="mt-3 text-[var(--color-muted)]">{coatingOffer.review}</p>
+          <p className="mt-3 text-[var(--color-muted)]">{specialistOffer.review}</p>
           <p className="mt-2 text-[var(--color-muted)]">Add what you know in the project details. Scope and the proposed contractor are confirmed before quoting.</p>
         </div>
       )}
@@ -305,7 +307,7 @@ export function EstimateForm({
       <div className="grid gap-4 pt-4">
       <label className="grid gap-1.5">
         <span className="text-sm font-medium">Tell us about the project (optional)</span>
-        <span className="text-sm text-[var(--color-muted)]">{coatingOffer ? "Include surfaces or assets, approximate quantities, current condition, any product specification, site access and preferred dates." : "Include walls, ceilings or trim, repairs, whether the space is occupied, and your preferred dates. Approximate details are fine."}</span>
+        <span className="text-sm text-[var(--color-muted)]">{wallcoveringOffer ? "Send approximate wall dimensions, current finish, desired material, who supplies it and when the space is available." : specialistOffer ? "Include surfaces or assets, approximate quantities, current condition, any product specification, site access and preferred dates." : "Include walls, ceilings or trim, repairs, whether the space is occupied, and your preferred dates. Approximate details are fine."}</span>
         <textarea
           name="details"
           value={projectBrief}

@@ -1,3 +1,4 @@
+import { getWallcoveringOffer } from "./wallcovering-offers";
 import "server-only";
 
 import { createOpenAI } from "@ai-sdk/openai";
@@ -108,7 +109,7 @@ function availableBudgets(job: ClaimedMail, details: string, specialist: boolean
 export async function firstLeadReply(job: ClaimedMail) {
   const details = projectContext(job.details);
   const emailInquiry = Boolean(job.source_email);
-  const specialist = /\b(?:lead paint|asbestos|mold|active leak|water[- ]damage|structural|fireproof|intumescent|insurance|coi|complaint|refund|commercial|warehouse)\b/i.test(details);
+  const specialist = Boolean(getWallcoveringOffer(job.service)) || /\b(?:lead paint|asbestos|mold|active leak|water[- ]damage|structural|fireproof|intumescent|insurance|coi|complaint|refund|commercial|warehouse|wall[ -]?coverings?|(?:vinyl|wall) graphics|architectural film|prevailing[ -]wage|public works?)\b/i.test(details);
   const budgetChoices = availableBudgets(job, details, specialist);
   const choices: FirstReplyChoice[] = ["question", "walkthrough", "handoff", ...budgetChoices];
   if (emailInquiry) choices.push("ignore");

@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import { PhotoCredit } from "@/components/PhotoCredit";
 import { PageHero } from "@/components/PageHero";
 import { Icon } from "@/components/Icons";
 import { CTASection } from "@/components/CTASection";
@@ -16,6 +17,7 @@ import { moneyPages, getMoneyPage } from "@/lib/money-pages";
 import { site, services, areas } from "@/lib/site";
 import { conciseDescription, socialMetadata } from "@/lib/metadata";
 import { posts, unsplash } from "@/lib/blog";
+import { getWallcoveringOffer } from "@/lib/wallcovering-offers";
 
 export function generateStaticParams() {
   return moneyPages.map((p) => ({ slug: p.slug }));
@@ -30,11 +32,17 @@ export async function generateMetadata({
   const p = getMoneyPage(slug);
   if (!p) return {};
   const description = conciseDescription(p.description);
+  const social = socialMetadata(p.title, description, `/painting/${p.slug}`);
+  const photo = p.photo && getWallcoveringOffer(p.intakeService ?? "") ? p.photo : undefined;
   return {
     title: { absolute: p.title },
     description,
     alternates: { canonical: `/painting/${p.slug}` },
-    ...socialMetadata(p.title, description, `/painting/${p.slug}`),
+    ...social,
+    ...(photo && {
+      openGraph: { ...social.openGraph, images: [{ url: unsplash(photo.id, 1200), alt: photo.alt }] },
+      twitter: { ...social.twitter, images: [unsplash(photo.id, 1200)] },
+    }),
   };
 }
 
@@ -63,6 +71,7 @@ export default async function MoneyPage({
       .map((post) => ({ label: post.title, href: `/blog/${post.slug}` })),
   ].map((link) => [link.href, link])).values()];
   const primaryService = services.find((service) => service.slug === p.relatedServices[0]);
+  const wallcovering = getWallcoveringOffer(p.intakeService ?? "");
   const hasPriceRanges = p.cost.rows.some((row) => /\$/.test(row.range));
 
   return (
@@ -83,14 +92,23 @@ export default async function MoneyPage({
           breadcrumbs(trail),
         ]}
       />
-      <PageHero eyebrow="NYC painting" title={p.h1} subtitle={p.lede} crumbs={trail} />
+      <PageHero eyebrow={wallcovering ? "Commercial wall finishes" : "NYC painting"} title={p.h1} subtitle={p.lede} crumbs={trail} />
 
       <nav aria-label="Project sections" className="container-x flex flex-wrap gap-3 pt-6">
         <Link href={"/contact?project=" + p.slug} className="btn btn-primary">Request this project estimate</Link>
         <a href="#project-scope" className="btn btn-ghost">What to include</a>
         <a href="#project-cost" className="btn btn-ghost">Planning costs</a>
       </nav>
-      {p.photo && <figure className="container-x mt-10"><div className="relative aspect-[2/1] overflow-hidden sm:aspect-[5/2]"><Image src={unsplash(p.photo.id, 1400)} alt={p.photo.alt} fill sizes="(max-width: 768px) 100vw, 1280px" className="object-cover" /></div><figcaption className="mt-2 text-xs text-[var(--color-muted)]">Stock photograph · illustrative, not a completed NYC Painting Pros project.</figcaption></figure>}
+      {p.photo && (
+        <figure className="container-x mt-10">
+          <div className="relative aspect-[2/1] overflow-hidden sm:aspect-[5/2]">
+            <Image unoptimized={Boolean(wallcovering)} src={unsplash(p.photo.id, 1400)} alt={p.photo.alt} fill sizes="(max-width: 768px) 100vw, 1280px" className="object-cover" />
+          </div>
+          <figcaption className="mt-2 text-xs text-[var(--color-muted)]">
+            {wallcovering ? <PhotoCredit photo={p.photo} /> : "Stock photograph · illustrative, not a completed NYC Painting Pros project."}
+          </figcaption>
+        </figure>
+      )}
       <section className="container-x py-16 lg:py-24 grid lg:grid-cols-[1.5fr_1fr] gap-12 lg:gap-16 items-start">
         <article className="min-w-0">
           {/* Intro */}
@@ -138,7 +156,7 @@ export default async function MoneyPage({
           {/* Cost table */}
           <div id="project-cost" className="mt-12 scroll-mt-32">
             <h2 className="font-display text-3xl">
-              {p.keyword.charAt(0).toUpperCase() + p.keyword.slice(1)} cost
+              {wallcovering ? "What affects the estimate" : p.keyword.charAt(0).toUpperCase() + p.keyword.slice(1) + " cost"}
             </h2>
             <p className="mt-4 text-[var(--color-muted)] leading-relaxed text-lg">
               {p.cost.intro}
@@ -286,7 +304,7 @@ export default async function MoneyPage({
       {relatedPages.length > 0 && (
         <section className="bg-[var(--color-cream-200)]/50 border-y border-[var(--color-line)]">
           <div className="container-x py-16">
-            <h2 className="font-display text-3xl">Popular in NYC</h2>
+            <h2 className="font-display text-3xl">{wallcovering ? "Related wallcovering and graphics projects" : "Popular in NYC"}</h2>
             <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {relatedPages.map((rp) => {
                 const I = Icon[rp.icon];
@@ -317,7 +335,7 @@ export default async function MoneyPage({
       </section>
 
       <NeighborhoodCoverage project={p.slug} />
-      <CTASection title={`Get a free estimate for ${p.keyword.toLowerCase()}`} href={`/contact?project=${p.slug}`} />
+      <CTASection title={wallcovering ? "Get a quote for your project" : `Get a free estimate for ${p.keyword.toLowerCase()}`} href={`/contact?project=${p.slug}`} />
       <div className="h-20" />
     </>
   );

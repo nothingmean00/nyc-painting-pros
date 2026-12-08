@@ -10,6 +10,7 @@ import { breadcrumbs } from "@/lib/schema";
 import { site, services } from "@/lib/site";
 import { validEstimateService } from "@/lib/estimate-services";
 import { coatingOffers } from "@/lib/coating-offers";
+import { wallcoveringOffers } from "@/lib/wallcovering-offers";
 
 export const metadata: Metadata = withRouteSocial({
   title: "Contact & Free Estimate",
@@ -28,6 +29,7 @@ export default async function ContactPage({
   const project = typeof query.project === "string" ? getMoneyPage(query.project) : undefined;
   const requestedService = typeof query.service === "string" ? query.service : "";
   const selectedService = services.find(service => service.slug === requestedService)?.name
+    ?? Object.values(wallcoveringOffers).find((offer) => offer.slug === requestedService)?.name
     ?? coatingOffers.find(offer => offer.slug === requestedService)?.name
     ?? (project?.intakeService && validEstimateService(project.intakeService) ? project.intakeService : services.find(service => service.slug === project?.relatedServices[0])?.name ?? "");
   const projectBrief = (Array.isArray(rawBrief) ? rawBrief[0] : rawBrief)

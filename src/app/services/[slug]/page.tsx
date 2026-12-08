@@ -12,6 +12,7 @@ import { Guarantees } from "@/components/Trust";
 import { JsonLd } from "@/components/JsonLd";
 import { serviceSchema, faqSchema, breadcrumbs } from "@/lib/schema";
 import { site, services, areas } from "@/lib/site";
+import { wallcoveringOffers } from "@/lib/wallcovering-offers";
 
 export function generateStaticParams() {
   return services.map((s) => ({ slug: s.slug }));
@@ -75,6 +76,13 @@ export default async function ServicePage({
           { name: s.name, path: `/services/${s.slug}` },
         ]}
       />
+
+      {s.slug === "commercial-painting" && (
+        <nav aria-label="Commercial wall finishes" className="container-x flex flex-wrap gap-3 pt-6">
+          <Link href={`/painting/${wallcoveringOffers.covering.projectSlug}`} className="btn btn-ghost">Commercial wallcovering</Link>
+          <Link href={`/painting/${wallcoveringOffers.graphics.projectSlug}`} className="btn btn-ghost">Vinyl wall graphics</Link>
+        </nav>
+      )}
 
       <section className="container-x py-16 lg:py-24 grid lg:grid-cols-[1.4fr_1fr] gap-12 lg:gap-16 items-start">
         <div>

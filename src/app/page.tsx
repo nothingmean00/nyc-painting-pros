@@ -6,6 +6,7 @@ import { Faq } from "@/components/Faq";
 import { Icon } from "@/components/Icons";
 import { JsonLd } from "@/components/JsonLd";
 import { PropertyCareResources } from "@/components/PropertyCareResources";
+import { CommercialWallcovering } from "@/components/CommercialWallcovering";
 import { CoatingServices } from "@/components/CoatingServices";
 import { breadcrumbs, faqSchema } from "@/lib/schema";
 import { areas, faqs, processSteps, services, site } from "@/lib/site";
@@ -176,6 +177,7 @@ export default function Home() {
         </div>
       </section>
 
+      <CommercialWallcovering />
       <CoatingServices />
       <section className="bg-white section-pad">
         <div className="container-x">

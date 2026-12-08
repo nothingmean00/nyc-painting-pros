@@ -2,6 +2,8 @@ import { repairProjects } from "@/lib/repair-library/catalog";
 import { withRouteSocial } from "@/lib/metadata";
 import { detailMoneyPages } from "@/lib/detail-content";
 import { coatingOffers } from "@/lib/coating-offers";
+import { commercialWallcoveringCategory } from "@/lib/wallcovering-offers";
+import { wallcoveringMoneyPages } from "@/lib/wallcovering-money-pages";
 import type { Metadata } from "next";
 import { ProjectFinder } from "@/components/ProjectFinder";
 import { PageHero } from "@/components/PageHero";
@@ -19,6 +21,7 @@ export const metadata: Metadata = withRouteSocial({
 
 const groups = [
   ...(repairProjects.length ? [{ title: "Wall and ceiling repairs", slugs: repairProjects.map(page => page.slug) }] : []),
+  { title: commercialWallcoveringCategory, slugs: wallcoveringMoneyPages.map((page) => page.slug) },
   { title: "Commercial coatings & facility work", slugs: coatingOffers.map(offer => offer.projectSlug) },
   { title: "Detailed painting & finishing scopes", slugs: detailMoneyPages.map((page) => page.slug) },
   {
