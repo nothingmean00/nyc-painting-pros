@@ -4,7 +4,7 @@ The existing repair service overview helps visitors identify the material and ch
 
 ## Release order
 
-The default catalog serves the opening three guides and improved drywall estimate. Each subsequent batch uses the existing blog and painting routes, sitemap, service overview, project finder and estimate intake. The ten cluster files in `src/lib/repair-library` contain the actual copy, slugs, estimate destinations, source selection and example records. Examples illustrate a proposed scope; they are not completed client projects.
+The production release includes all 30 repair projects and 120 guides. The opening three guides retain their original date. Each subsequent batch uses the existing blog and painting routes, sitemap, service overview, project finder and estimate intake. The ten cluster files in `src/lib/repair-library` contain the actual copy, slugs, estimate destinations, source selection and example records. Examples illustrate a proposed scope; they are not completed client projects.
 
 | Order | Cluster | Decision that separates it from the broad estimate |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ The default catalog serves the opening three guides and improved drywall estimat
 | 9 | Commercial interiors | Workplace access, retail fixture removal or restaurant service zones |
 | 10 | Leak and riser handoffs | Unit releases, remediation handoff or approved riser closures |
 
-Plan approximately two weeks per wave. Wave 1 adds seven URLs after the opening three; waves 2–10 add ten each. For full local QA, set `REPAIR_LIBRARY_PREVIEW=1` for both the build and the local server. Keep preview off in production. Before releasing each wave, confirm the actual scope and specialist capability, review query overlap against existing pages, and add the wave number and actual publication date to `releaseDates` in the catalog. Rebuild with the ordinary production configuration. No URLs appear merely because a calendar deadline passes.
+All fifteen waves were enabled together for the December 7, 2026 production release. The wave numbers remain useful for reporting by topic.
 
 ## Baseline and measurement
 

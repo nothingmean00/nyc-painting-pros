@@ -134,10 +134,8 @@ test('repair release selects consistent article, project, sitemap and estimate d
       const urls = new Set(load('src/app/sitemap.ts').default().map(entry => new URL(entry.url).pathname));
       const allGuideSlugs = new Set(repairClusters.flatMap(cluster => cluster.guides.map(guide => guide.slug)));
       for (const slug of [...Object.keys(fieldNotes), ...Object.keys(openingGuideDetails)]) assert.ok(allGuideSlugs.has(slug), slug);
-      if (preview) {
-        assert.equal(repairProjects.length, 30);
-        assert.equal(repairGuides.length, 120);
-      }
+      assert.equal(repairProjects.length, 30);
+      assert.equal(repairGuides.length, 120);
       const { longTailGroups } = load('src/lib/repair-library/long-tail/index.ts');
       const newGuides = longTailGroups.flatMap(group => group.guides);
       assert.equal(new Set(newGuides.map(guide => guide.slug)).size, 50);

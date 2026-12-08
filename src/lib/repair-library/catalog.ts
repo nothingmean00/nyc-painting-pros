@@ -26,7 +26,9 @@ const references = {
 
 // Add the actual publication date here as each wave passes editorial review.
 // Wave zero releases only the three opening guides on the existing drywall hub.
-const releaseDates: Record<number, string> = { 0: "2026-12-02" };
+const releaseDates: Record<number, string> = Object.fromEntries(
+  Array.from({ length: 16 }, (_, wave) => [wave, wave === 0 ? "2026-12-02" : "2026-12-07"]),
+);
 const relatedExisting: Record<string, string[]> = {
   "torn-drywall-paper-repair-nyc": ["wall-repair-after-wallpaper-removal-nyc"],
   "plaster-window-return-repair-nyc": ["pre-war-apartment-painting-nyc"],
