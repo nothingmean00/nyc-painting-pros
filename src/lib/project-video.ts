@@ -7,21 +7,21 @@ export const crewClips = [
   {
     file: "sconce-opening",
     title: "Beside the sconce",
-    seconds: 5.5,
+    seconds: 4,
     caption:
       "A crew member works along the opening beside the right-hand light.",
   },
   {
     file: "inside-wall",
     title: "Inside the wall",
-    seconds: 8.05,
+    seconds: 5,
     caption:
       "Two crew members work together at the exposed section behind the mirror.",
   },
   {
     file: "skim-passes",
     title: "Smoothing the patch",
-    seconds: 4.43,
+    seconds: 3,
     caption:
       "Watch the broad blade spread compound over the cut edges and smooth the transition into the wall.",
   },
@@ -32,7 +32,7 @@ export const mainFilm = {
     "Watch NYC Painting Pros repair drywall and plaster at Frank Darling in Tribeca and restore the red wall in Farrow & Ball Full Gloss.",
   src: tribeca.film,
   poster: tribeca.hero.id,
-  seconds: 51,
+  seconds: 24,
 };
 export const crewVideos = crewClips.map((c) => ({
   ...c,

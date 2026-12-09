@@ -226,7 +226,7 @@ export default async function Project(props: Props) {
       </div>
       <section className="my-16">
         <h2 className="font-display text-4xl mb-6">
-          51 seconds on Hudson Street
+          {mainFilm.seconds} seconds on Hudson Street
         </h2>
         <Film />
         <Link href={watchPath} className="inline-block mt-4 underline">

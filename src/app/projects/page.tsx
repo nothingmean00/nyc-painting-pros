@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { watchPath } from "@/lib/project-video";
+import { mainFilm, watchPath } from "@/lib/project-video";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs } from "@/lib/schema";
 import { ProjectFeature } from "@/components/ProjectFeature";
@@ -41,7 +41,7 @@ export default function Portfolio() {
           className="mt-4 inline-block underline underline-offset-4"
           href={watchPath}
         >
-          Watch the Tribeca showroom repair in 51 seconds →
+          Watch the Tribeca showroom repair in {mainFilm.seconds} seconds →
         </Link>
       </div>
       {projects.map((p) => (

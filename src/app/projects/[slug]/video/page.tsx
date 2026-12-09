@@ -28,8 +28,8 @@ export const metadata = {
       {
         url: site.url + mainFilm.src,
         type: "video/mp4",
-        width: 1280,
-        height: 720,
+        width: 1920,
+        height: 1080,
       },
     ],
   },
@@ -56,7 +56,7 @@ export default async function Watch({
         Frank Darling · 50 Hudson Street, Tribeca
       </Link>
       <h1 className="font-display text-3xl sm:text-5xl my-5">
-        Showroom wall repair in 51 seconds
+        Showroom wall repair in {mainFilm.seconds} seconds
       </h1>
       <Film />
       <p className="mt-3 text-sm">
