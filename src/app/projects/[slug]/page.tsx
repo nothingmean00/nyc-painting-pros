@@ -7,6 +7,30 @@ import { getPost } from "@/lib/blog";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs } from "@/lib/schema";
 import { Comparison, Film, Quote } from "@/components/ProjectMedia";
+const crewClips = [
+  {
+    file: "sconce-opening",
+    title: "Beside the sconce",
+    seconds: 5.5,
+    caption:
+      "A crew member works along the opening beside the right-hand light.",
+  },
+  {
+    file: "inside-wall",
+    title: "Inside the wall",
+    seconds: 8.05,
+    caption:
+      "Two crew members work together at the exposed section behind the mirror.",
+  },
+  {
+    file: "skim-passes",
+    title: "Smoothing the patch",
+    seconds: 4.43,
+    caption:
+      "Watch the broad blade spread compound over the cut edges and smooth the transition into the wall.",
+  },
+];
+const mediaRoot = "/projects/tribeca/";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -74,7 +98,17 @@ export default async function Project(props: Props) {
             contentUrl: site.url + a.id,
             caption: a.alt,
           })),
-          video,
+          video: [
+            video,
+            ...crewClips.map((clip) => ({
+              ...video,
+              name: clip.title + " | Frank Darling Tribeca",
+              description: clip.caption,
+              thumbnailUrl: site.url + mediaRoot + clip.file + ".webp",
+              contentUrl: site.url + mediaRoot + clip.file + ".mp4",
+              duration: "PT" + clip.seconds + "S",
+            })),
+          ],
         }}
       />
       <nav className="py-6 text-sm">
@@ -96,12 +130,10 @@ export default async function Project(props: Props) {
             meant opening the wall behind the mirror, repairing the plaster and
             finding the right red.
           </p>
-          <a
-            className="inline-block mt-7 underline underline-offset-4"
-            href="#stages"
-          >
-            Compare the four stages ↓
-          </a>
+          <div className="flex flex-wrap gap-x-6 gap-y-3 mt-7 underline underline-offset-4">
+            <a href="#crew">Watch the crew at work ↓</a>
+            <a href="#stages">Compare the four stages ↓</a>
+          </div>
         </div>
         <Image
           src={p.hero.id}
@@ -125,6 +157,41 @@ export default async function Project(props: Props) {
           </div>
         ))}
       </dl>
+      <section
+        id="crew"
+        aria-labelledby="crew-heading"
+        className="scroll-mt-36 my-12"
+      >
+        <p className="uppercase tracking-[.18em] text-xs mb-3">
+          On site · 50 Hudson Street
+        </p>
+        <h2 id="crew-heading" className="font-display text-4xl mb-6">
+          The crew at work
+        </h2>
+        <div className="grid md:grid-cols-3 gap-7">
+          {crewClips.map((clip, i) => (
+            <figure key={clip.file}>
+              <video
+                className="w-full aspect-video bg-ink"
+                controls
+                playsInline
+                muted
+                preload="none"
+                aria-label={clip.title}
+                aria-describedby={"clip-" + i}
+                src={mediaRoot + clip.file + ".mp4"}
+                poster={mediaRoot + clip.file + ".webp"}
+              />
+              <figcaption className="pt-4">
+                <h3 className="font-display text-2xl">{clip.title}</h3>
+                <p className="mt-2 leading-6 text-muted" id={"clip-" + i}>
+                  {clip.caption}
+                </p>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
       <div
         className="grid lg:grid-cols-[1.25fr_1fr] gap-9 my-16 scroll-mt-32"
         id="stages"
@@ -244,7 +311,12 @@ export default async function Project(props: Props) {
         </section>
         <section>
           <h2 className="font-display text-3xl mb-5">Field guides</h2>
-          <Link href="/showroom-repair-guide#wall-brief" className="btn-primary mb-5">Build a wall repair brief →</Link>
+          <Link
+            href="/showroom-repair-guide#wall-brief"
+            className="btn-primary mb-5"
+          >
+            Build a wall repair brief →
+          </Link>
           {p.guides.map((s) => (
             <Link
               key={s}
