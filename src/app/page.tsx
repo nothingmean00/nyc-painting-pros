@@ -1,4 +1,3 @@
-import { ProjectFeature } from "@/components/ProjectFeature";
 import Image from "next/image";
 import Link from "next/link";
 import { CTASection } from "@/components/CTASection";
@@ -115,7 +114,6 @@ export default function Home() {
         </div>
       </section>
 
-      <ProjectFeature />
       <section className="container-x section-pad !pb-0" aria-labelledby="choose-your-path">
         <div className="max-w-3xl">
           <span className="eyebrow">Painting services</span>
