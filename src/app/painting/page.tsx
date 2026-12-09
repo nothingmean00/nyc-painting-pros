@@ -15,7 +15,7 @@ import { moneyPages } from "@/lib/money-pages";
 export const metadata: Metadata = withRouteSocial({
   title: "NYC Painting Services & Costs | Find Your Project",
   description:
-    "Compare NYC painting scopes for apartments, cabinets, brownstones, offices and detailed finish projects. Review preparation, pricing factors and request an estimate.",
+    "Compare NYC painting costs and preparation for apartments, brownstones, cabinets and commercial spaces. Find your project and request an estimate.",
   alternates: { canonical: "/painting" },
 }, "/painting");
 

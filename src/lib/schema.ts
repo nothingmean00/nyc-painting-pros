@@ -61,7 +61,7 @@ export function localBusiness() {
       name: "Painting Services",
       itemListElement: services.map((s) => ({
         "@type": "Offer",
-        itemOffered: { "@type": "Service", name: s.name },
+        itemOffered: { "@type": "Service", "@id": site.url+"/services/"+s.slug+"#service", name: s.name, url:site.url+"/services/"+s.slug },
       })),
     },
   };
@@ -100,6 +100,7 @@ export function serviceSchema(s: {
     "@type": "Service",
     name: s.name,
     description: s.short,
+    "@id": site.url+"/services/"+s.slug+"#service",
     serviceType: s.name,
     provider: { "@id": ID },
     areaServed: { "@type": "City", name: "New York" },

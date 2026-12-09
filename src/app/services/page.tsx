@@ -13,7 +13,7 @@ import { CoatingServices } from "@/components/CoatingServices";
 export const metadata: Metadata = withRouteSocial({
   title: "Painting, Coatings & Wall Finish Services in NYC",
   description:
-    "Explore NYC painting, wall finishes, epoxy floors, metal and masonry coatings, ceiling restoration and specialist coating inquiries. Review the scope before quoting.",
+    "Explore NYC interior and exterior painting, drywall repairs, commercial wallcovering, epoxy floors, metal coatings and specialty finishes.",
   alternates: { canonical: "/services" },
 }, "/services");
 

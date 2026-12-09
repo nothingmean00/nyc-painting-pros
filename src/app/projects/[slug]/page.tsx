@@ -7,30 +7,14 @@ import { getPost } from "@/lib/blog";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs } from "@/lib/schema";
 import { Comparison, Film, Quote } from "@/components/ProjectMedia";
-const crewClips = [
-  {
-    file: "sconce-opening",
-    title: "Beside the sconce",
-    seconds: 5.5,
-    caption:
-      "A crew member works along the opening beside the right-hand light.",
-  },
-  {
-    file: "inside-wall",
-    title: "Inside the wall",
-    seconds: 8.05,
-    caption:
-      "Two crew members work together at the exposed section behind the mirror.",
-  },
-  {
-    file: "skim-passes",
-    title: "Smoothing the patch",
-    seconds: 4.43,
-    caption:
-      "Watch the broad blade spread compound over the cut edges and smooth the transition into the wall.",
-  },
-];
-const mediaRoot = "/projects/tribeca/";
+import {
+  crewClips,
+  crewVideos,
+  mainFilm,
+  mediaRoot,
+  videoSchema,
+  watchPath,
+} from "@/lib/project-video";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -43,9 +27,11 @@ async function findProject({ params }: Props) {
 export async function generateMetadata(props: Props) {
   const p = await findProject(props),
     url = "/projects/" + p.slug,
-    images = [p.hero.id];
+    images = [{ url: p.hero.id, alt: p.hero.alt }];
   return {
-    title: p.title,
+    title: {
+      absolute: "Tribeca Showroom Wall Repair & Painting | NYC Painting Pros",
+    },
     description: p.description,
     alternates: { canonical: url },
     openGraph: {
@@ -66,15 +52,7 @@ export async function generateMetadata(props: Props) {
 export default async function Project(props: Props) {
   const p = await findProject(props),
     path = "/projects/" + p.slug;
-  const video = {
-    "@type": "VideoObject",
-    name: p.title,
-    description: p.description,
-    thumbnailUrl: site.url + p.hero.id,
-    contentUrl: site.url + p.film,
-    uploadDate: "2026-12-09",
-    duration: "PT51S",
-  };
+
   return (
     <article className="container-x pb-20">
       <JsonLd
@@ -93,22 +71,24 @@ export default async function Project(props: Props) {
           mainEntityOfPage: site.url + path,
           author: { "@type": "Organization", name: site.name, url: site.url },
           datePublished: "2026-12-09",
-          image: p.photos.map((a) => ({
+          image: [
+            p.hero,
+            ...p.photos.filter((photo) => photo.id !== p.hero.id),
+          ].map((a) => ({
             "@type": "ImageObject",
             contentUrl: site.url + a.id,
             caption: a.alt,
           })),
-          video: [
-            video,
-            ...crewClips.map((clip) => ({
-              ...video,
-              name: clip.title + " | Frank Darling Tribeca",
-              description: clip.caption,
-              thumbnailUrl: site.url + mediaRoot + clip.file + ".webp",
-              contentUrl: site.url + mediaRoot + clip.file + ".mp4",
-              duration: "PT" + clip.seconds + "S",
-            })),
-          ],
+          video: [mainFilm, ...crewVideos].map(videoSchema),
+          publisher: { "@id": site.url + "/#business" },
+          contentLocation: {
+            "@type": "Place",
+            name: p.name,
+            address: p.location,
+          },
+          about: p.services.map((slug) => ({
+            "@id": site.url + "/services/" + slug + "#service",
+          })),
         }}
       />
       <nav className="py-6 text-sm">
@@ -249,6 +229,9 @@ export default async function Project(props: Props) {
           51 seconds on Hudson Street
         </h2>
         <Film />
+        <Link href={watchPath} className="inline-block mt-4 underline">
+          Watch the Tribeca wall repair video with scene notes →
+        </Link>
         <p className="mt-3 text-sm">
           Silent film with captions. The crew opens the damaged section, fills
           the cut edges and smooths the patches. The final view shows the mirror

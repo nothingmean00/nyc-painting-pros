@@ -1,26 +1,31 @@
+import { guideVideos } from "@/lib/project-video";
 import Image from "next/image";
 import Link from "next/link";
 import { photos, projectPath } from "@/lib/projects";
-const examples: Record<string, [number, string, string?]> = {
+const examples: Record<string, [number, string]> = {
+  "level-5-skim-coat-before-glossy-vinyl": [
+    13,
+    "In this painted showroom the side lighting exposed changes in the wall plane. A glossy vinyl project needs its own sample using the specified adhesive and covering.",
+  ],
+  "level-4-vs-level-5-drywall-finish-painted-wall": [
+    12,
+    "Light from the sconces shows where patch edges meet the existing wall. Review the sample under the actual lighting.",
+  ],
   "sconce-installation-wall-repair": [
     13,
     "The white repair area extends past the original cuts. Look at the edge nearest the mirror.",
-    "Before-and-after",
   ],
   "mirror-wall-backing": [
     9,
     "The open edge shows why the crew needed to inspect the cavity before closing this wall.",
-    "Behind-the-mirror",
   ],
   "full-gloss-wall-preparation": [
     13,
     "Follow the patch toward the light. This is where the transition into the old finish matters.",
-    "Surface-prep",
   ],
   "terre-egypte-etruscan-red": [
     16,
     "The finished No. 247 wall under both lights. Compare the center with the area just below either sconce.",
-    "Final-reveal",
   ],
   "retail-painting-handover": [
     18,
@@ -78,7 +83,8 @@ const examples: Record<string, [number, string, string?]> = {
 export function GuideExample({ slug }: { slug: string }) {
   const item = examples[slug];
   if (!item) return null;
-  const [i, caption, film] = item,
+  const film = guideVideos[slug];
+  const [i, caption] = item,
     photo = photos[i];
   return (
     <aside className="mt-8 border-y py-6">
@@ -95,8 +101,8 @@ export function GuideExample({ slug }: { slug: string }) {
             muted
             playsInline
             controls
-            poster={photo.id}
-            src={"/projects/tribeca/" + film + ".mp4"}
+            poster={film.poster}
+            src={film.src}
           />
         ) : (
           <Image

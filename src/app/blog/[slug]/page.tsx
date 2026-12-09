@@ -1,3 +1,4 @@
+import {guideVideos,videoSchema} from "@/lib/project-video";
 import { WallBrief } from "@/components/WallBrief";
 import { GuideExample } from "@/components/GuideExample";
 import { ProjectFeature } from "@/components/ProjectFeature";
@@ -16,6 +17,17 @@ import { getMoneyPage } from "@/lib/money-pages";
 import { site } from "@/lib/site";
 import { conciseDescription } from "@/lib/metadata";
 
+const searchTitles: Record<string,string> = {
+"insurance-estimate-stain-blocking-ceiling-paint-line-items":"Stain Blocking and Ceiling Painting in an Insurance Estimate",
+"level-4-vs-level-5-drywall-finish-painted-wall":"Level 4 vs. Level 5 Drywall Finish Before Painting",
+"freight-elevator-reservation-drywall-repair-nyc":"When to Reserve a Freight Elevator for NYC Drywall Repairs",
+"missed-access-multi-unit-drywall-repair-pricing":"Pricing Drywall Repairs When a Tenant Denies Access",
+"patch-only-vs-paint-ready-turnover-bid":"Patch-Only vs. Paint-Ready Bids for Apartment Turnovers",
+"terre-egypte-etruscan-red":"Farrow & Ball Terre d’Egypte vs. Etruscan Red in Tribeca",
+"showroom-wall-repair-estimate":"NYC Showroom Wall Repair Costs and Estimate Checklist",
+"mirror-wall-backing":"Plaster Repair and Wall Support Behind a Mirror",
+"full-gloss-wall-preparation":"How to Prepare Walls for Full Gloss Paint Under Side Lighting",
+};
 export function generateStaticParams() {
   return posts.map((p) => ({ slug: p.slug }));
 }
@@ -37,18 +49,19 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = getPost(slug);
   if (!p) return {};
+  const title = searchTitles[p.slug] ?? p.title;
   const description = conciseDescription(p.excerpt);
   return {
-    title: { absolute: p.title },
+    title: { absolute: title },
     description,
     alternates: { canonical: `/blog/${p.slug}` },
-    twitter: { card: "summary_large_image", title: p.title, description, images: [unsplash(p.cover.id, 1200)] },
+    twitter: { card: "summary_large_image", title, description, images: [unsplash(p.cover.id, 1200)] },
     openGraph: {
       type: "article",
-      title: p.title,
+      title,
       description,
       url: `${site.url}/blog/${p.slug}`,
-      images: [{ url: unsplash(p.cover.id, 1200) }],
+      images: [{ url: unsplash(p.cover.id, 1200),alt:p.cover.alt }],
       publishedTime: p.date,
       modifiedTime: p.updated ?? p.date,
     },
@@ -86,11 +99,12 @@ export default async function BlogPost({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: p.title,
+    ...(guideVideos[slug] ? {video:videoSchema(guideVideos[slug])} : {}),
     description: p.excerpt,
     image: new URL(unsplash(p.cover.id, 1200), site.url).href,
     datePublished: p.date,
     dateModified: p.updated ?? p.date,
-    author: { "@type": "Organization", name: site.name, url: site.url },
+    author: { "@type": "Organization", name: p.author, url: site.url+"/about" },
     publisher: { "@id": `${site.url}/#business` },
     mainEntityOfPage: `${site.url}/blog/${p.slug}`,
   };
@@ -135,7 +149,7 @@ export default async function BlogPost({
         {/* Cover */}
         <div className="container-x mt-8">
           <div className="relative aspect-[16/9] sm:aspect-[2/1] rounded-none overflow-hidden border border-[var(--color-line)]">
-            <Image unoptimized
+            <Image
               src={unsplash(p.cover.id, 1600)}
               alt={p.cover.alt}
               fill
@@ -149,7 +163,7 @@ export default async function BlogPost({
         {/* Body */}
         <div className="container-x py-12 lg:py-16">
           <div className="max-w-3xl mx-auto">
-            {(isCostGuide ? p.intro.slice(1) : p.intro).map((para) => (
+            {(isCostGuide || p.intro[0] === p.excerpt ? p.intro.slice(1) : p.intro).map((para) => (
               <p
                 key={para.slice(0, 24)}
                 className="text-lg leading-relaxed text-[var(--color-ink)] [&:not(:first-child)]:mt-5 first:text-xl first:text-[var(--color-ink)]"
@@ -283,7 +297,7 @@ export default async function BlogPost({
                 className="group card overflow-hidden flex flex-col transition-all"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image unoptimized
+                  <Image
                     src={unsplash(r.cover.id, 800)}
                     alt={r.cover.alt}
                     fill

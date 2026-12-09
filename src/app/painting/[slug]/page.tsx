@@ -33,7 +33,7 @@ export async function generateMetadata({
   if (!p) return {};
   const description = conciseDescription(p.description);
   const social = socialMetadata(p.title, description, `/painting/${p.slug}`);
-  const photo = p.photo && getWallcoveringOffer(p.intakeService ?? "") ? p.photo : undefined;
+  const photo = p.photo;
   return {
     title: { absolute: p.title },
     description,
@@ -102,7 +102,7 @@ export default async function MoneyPage({
       {p.photo && (
         <figure className="container-x mt-10">
           <div className="relative aspect-[2/1] overflow-hidden sm:aspect-[5/2]">
-            <Image unoptimized={Boolean(wallcovering)} src={unsplash(p.photo.id, 1400)} alt={p.photo.alt} fill sizes="(max-width: 768px) 100vw, 1280px" className="object-cover" />
+            <Image src={unsplash(p.photo.id, 1400)} alt={p.photo.alt} fill sizes="(max-width: 768px) 100vw, 1280px" className="object-cover" />
           </div>
           <figcaption className="mt-2 text-xs text-[var(--color-muted)]">
             {p.photo.id.startsWith("/projects/") ? "Wall restoration detail from our Tribeca showroom project." : "Illustrative interior or finish."}
@@ -335,7 +335,7 @@ export default async function MoneyPage({
       </section>
 
       <NeighborhoodCoverage project={p.slug} />
-      {(["tribeca-loft-painting","drywall-repair-nyc","luxury-retail-showroom-painting-nyc","full-gloss-wall-painting-nyc","retail-fitting-room-painting-nyc"].includes(slug)) && <ProjectFeature repair={slug.includes("drywall") || slug.includes("sconce")} />}
+      {(["tribeca-loft-painting","drywall-repair-nyc","luxury-retail-showroom-painting-nyc","full-gloss-wall-painting-nyc","retail-fitting-room-painting-nyc","skim-coating-nyc","retail-wall-repair-after-fixture-removal-nyc","corrective-repainting-for-visible-wall-patches-nyc"].includes(slug)) && <ProjectFeature repair={/drywall|skim-coating|patches|fixture-removal/.test(slug)} />}
       <CTASection title={wallcovering ? "Get a quote for your project" : `Get a free estimate for ${p.keyword.toLowerCase()}`} href={`/contact?project=${p.slug}`} />
       <div className="h-20" />
     </>

@@ -32,7 +32,7 @@ export async function generateMetadata({
   const s = getService(slug);
   if (!s) return {};
   const title = `${s.name} NYC`;
-  const description = conciseDescription(`${s.short} Request a detailed estimate for work anywhere in New York City's five boroughs.`);
+  const description = conciseDescription(`${s.short} Request a written NYC estimate.`);
   return {
     title,
     description,

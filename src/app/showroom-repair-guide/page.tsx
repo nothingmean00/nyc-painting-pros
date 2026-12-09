@@ -1,3 +1,4 @@
+import { breadcrumbs } from "@/lib/schema";
 import Link from "next/link";
 import Image from "next/image";
 import { tribecaPosts } from "@/lib/tribeca-content";
@@ -33,6 +34,13 @@ const groups: [string, number[]][] = [
 export default function Guide() {
   return (
     <div className="container-x py-12">
+      <JsonLd
+        data={breadcrumbs([
+          { name: "Home", path: "/" },
+          { name: "Painting guides", path: "/blog" },
+          { name: "Showroom wall repair", path: "/showroom-repair-guide" },
+        ])}
+      />
       <JsonLd
         data={{
           "@context": "https://schema.org",

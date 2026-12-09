@@ -27,7 +27,7 @@ const display = DM_Serif_Display({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} | Homes, Buildings & Businesses`,
+    default: `${site.name} | Residential & Commercial Painters in NYC`,
     template: `%s | ${site.name}`,
   },
   description: site.description,
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-video-preview": -1 },
   },
   category: "Home Services",
 };
