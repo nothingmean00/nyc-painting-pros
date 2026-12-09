@@ -1,3 +1,4 @@
+import { ProjectFeature } from "@/components/ProjectFeature";
 import { NeighborhoodCoverage } from "@/components/NeighborhoodCoverage";
 import { PhotoCredit } from "@/components/PhotoCredit";
 import { ApartmentScopePlanner } from "@/components/ApartmentScopePlanner";
@@ -85,7 +86,7 @@ export default async function BlogPost({
     "@type": "BlogPosting",
     headline: p.title,
     description: p.excerpt,
-    image: unsplash(p.cover.id, 1200),
+    image: new URL(unsplash(p.cover.id, 1200), site.url).href,
     datePublished: p.date,
     dateModified: p.updated ?? p.date,
     author: { "@type": "Organization", name: site.name, url: site.url },
@@ -304,6 +305,7 @@ export default async function BlogPost({
         </div>
       </section>
 
+      {(p.cover.id.startsWith("/projects/") || ["tribeca-loft-painting-guide","plaster-repair-after-wall-sconce-removal"].includes(slug)) && <ProjectFeature repair={slug.includes("drywall") || slug.includes("sconce")} />}
       <NeighborhoodCoverage guide={p.slug} />
       <CTASection href={estimateHref} />
       <div className="h-20" />

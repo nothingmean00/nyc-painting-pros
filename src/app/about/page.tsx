@@ -1,3 +1,4 @@
+import { ProjectFeature } from "@/components/ProjectFeature";
 import { withRouteSocial } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -127,6 +128,7 @@ export default function AboutPage() {
         </ol>
       </section>
 
+      <ProjectFeature />
       <CTASection />
       <div className="h-20" />
     </>

@@ -1,3 +1,4 @@
+import { tribecaPages } from "./tribeca-content";
 import { repairProjects } from "./repair-library/catalog";
 import { november30Pages } from "./november30-content";
 import { november24Pages } from "./november24-content";
@@ -54,6 +55,7 @@ export type MoneyPage = {
 };
 
 export const moneyPages: MoneyPage[] = [
+  ...tribecaPages,
   ...repairProjects,
   ...november30Pages,
   ...november24Pages,

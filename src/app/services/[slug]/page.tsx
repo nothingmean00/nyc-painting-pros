@@ -1,3 +1,4 @@
+import { ProjectFeature } from "@/components/ProjectFeature";
 import { moneyPages } from "@/lib/money-pages";
 import { conciseDescription, socialMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
@@ -192,6 +193,7 @@ export default async function ServicePage({
         </div>
       </section>
 
+      {(["commercial-painting","drywall-plaster-repair","interior-painting"].includes(slug)) && <ProjectFeature repair={slug.includes("drywall") || slug.includes("sconce")} />}
       <CTASection title={`Need ${s.name.toLowerCase()} in NYC?`} href={`/contact?service=${s.slug}`} />
       <div className="h-20" />
     </>

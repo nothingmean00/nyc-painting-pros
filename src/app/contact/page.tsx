@@ -57,6 +57,7 @@ export default async function ContactPage({
 
       <section className="container-x grid items-start gap-8 pb-20 lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-10 lg:pb-28">
         <div id="estimate" className="min-w-0">
+          <p className="mb-4 text-sm"><Link className="underline" href="/projects/frank-darling-tribeca-showroom-painting">See a completed Tribeca wall repair</Link> before sharing your project photos.</p>
           <EstimateForm key={`${selectedService}:${projectBrief}`} defaultDetails={projectBrief} defaultService={selectedService} />
         </div>
 

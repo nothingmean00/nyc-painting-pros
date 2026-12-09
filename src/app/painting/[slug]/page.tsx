@@ -1,3 +1,4 @@
+import { ProjectFeature } from "@/components/ProjectFeature";
 import { NeighborhoodCoverage } from "@/components/NeighborhoodCoverage";
 import { ApartmentScopePlanner } from "@/components/ApartmentScopePlanner";
 import type { Metadata } from "next";
@@ -335,6 +336,7 @@ export default async function MoneyPage({
       </section>
 
       <NeighborhoodCoverage project={p.slug} />
+      {(["tribeca-loft-painting","drywall-repair-nyc","luxury-retail-showroom-painting-nyc","full-gloss-wall-painting-nyc","retail-fitting-room-painting-nyc"].includes(slug)) && <ProjectFeature repair={slug.includes("drywall") || slug.includes("sconce")} />}
       <CTASection title={wallcovering ? "Get a quote for your project" : `Get a free estimate for ${p.keyword.toLowerCase()}`} href={`/contact?project=${p.slug}`} />
       <div className="h-20" />
     </>

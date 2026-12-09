@@ -1,3 +1,4 @@
+import { tribecaPosts } from "./tribeca-content";
 import { repairGuides } from "./repair-library/catalog";
 import { november30Posts } from "./november30-content";
 import { november24Posts } from "./november24-content";
@@ -48,6 +49,7 @@ export type Post = {
 
 // Helper: build a sized Unsplash URL from a photo ID.
 export function unsplash(id: string, w = 1200) {
+  if (id.startsWith("/projects/")) return id;
   const url = new URL(id.startsWith("https://images.unsplash.com/") ? id : `https://images.unsplash.com/${id}`);
   url.searchParams.set("auto", "format");
   url.searchParams.set("fit", "crop");
@@ -57,6 +59,7 @@ export function unsplash(id: string, w = 1200) {
 }
 
 export const posts: Post[] = [
+  ...tribecaPosts,
   ...repairGuides,
   ...november30Posts,
   ...november24Posts,

@@ -1,3 +1,4 @@
+import { ProjectFeature } from "@/components/ProjectFeature";
 import { neighborhoods } from "@/lib/neighborhoods";
 import { NeighborhoodPage } from "@/components/NeighborhoodPage";
 import { NeighborhoodCoverage } from "@/components/NeighborhoodCoverage";
@@ -204,6 +205,7 @@ export default async function AreaPage({
       </section>
 
       {a.slug === "manhattan" && <NeighborhoodCoverage all />}
+      {(slug==="manhattan") && <ProjectFeature repair={slug.includes("drywall") || slug.includes("sconce")} />}
       <CTASection title={`Get a free estimate in ${a.name}`} />
       <div className="h-20" />
     </>
