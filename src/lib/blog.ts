@@ -1,3 +1,4 @@
+import { editorialCover } from "@/lib/editorial-cover";
 import { tribecaPosts } from "./tribeca-content";
 import { repairGuides } from "./repair-library/catalog";
 import { november30Posts } from "./november30-content";
@@ -780,7 +781,7 @@ export const posts: Post[] = [
 
 // Apply editorial covers to imported and inline posts alike.
 for (const post of posts) {
-  if (blogImages[post.slug]) post.cover = blogImages[post.slug];
+  post.cover = editorialCover(post.slug, blogImages[post.slug] ?? post.cover);
 }
 
 export function getPost(slug: string) {

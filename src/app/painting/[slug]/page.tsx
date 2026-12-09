@@ -5,7 +5,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
-import { PhotoCredit } from "@/components/PhotoCredit";
 import { PageHero } from "@/components/PageHero";
 import { Icon } from "@/components/Icons";
 import { CTASection } from "@/components/CTASection";
@@ -106,7 +105,7 @@ export default async function MoneyPage({
             <Image unoptimized={Boolean(wallcovering)} src={unsplash(p.photo.id, 1400)} alt={p.photo.alt} fill sizes="(max-width: 768px) 100vw, 1280px" className="object-cover" />
           </div>
           <figcaption className="mt-2 text-xs text-[var(--color-muted)]">
-            {wallcovering ? <PhotoCredit photo={p.photo} /> : "Stock photograph · illustrative, not a completed NYC Painting Pros project."}
+            {p.photo.id.startsWith("/projects/") ? "Wall restoration detail from our Tribeca showroom project." : "Illustrative interior or finish."}
           </figcaption>
         </figure>
       )}

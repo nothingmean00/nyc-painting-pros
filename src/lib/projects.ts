@@ -105,6 +105,9 @@ export const tribeca = {
     "terre-egypte-etruscan-red",
     "retail-painting-handover",
     "showroom-wall-repair-estimate",
+    "wall-repair-estimate-photos",
+    "concealed-wall-damage-change-order",
+    "showroom-repaint-appointment-schedule",
   ],
 };
 export const projects = [tribeca];

@@ -244,6 +244,7 @@ export default async function Project(props: Props) {
         </section>
         <section>
           <h2 className="font-display text-3xl mb-5">Field guides</h2>
+          <Link href="/showroom-repair-guide#wall-brief" className="btn-primary mb-5">Build a wall repair brief →</Link>
           {p.guides.map((s) => (
             <Link
               key={s}

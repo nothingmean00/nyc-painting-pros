@@ -1,3 +1,4 @@
+import { editorialCover } from "@/lib/editorial-cover";
 import { tribecaPages } from "./tribeca-content";
 import { repairProjects } from "./repair-library/catalog";
 import { november30Pages } from "./november30-content";
@@ -2405,6 +2406,10 @@ export const moneyPages: MoneyPage[] = [
     relatedPages: ["rental-turnover-painting-nyc", "commercial-painting-manhattan", "office-painting-nyc"],
   },
 ];
+
+for (const page of moneyPages) {
+  if (page.photo) page.photo = editorialCover(page.slug, page.photo);
+}
 
 // Connect each new scope from its established parent project.
 for (const page of november24Pages) {

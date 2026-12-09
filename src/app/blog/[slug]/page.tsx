@@ -1,6 +1,7 @@
+import { WallBrief } from "@/components/WallBrief";
+import { GuideExample } from "@/components/GuideExample";
 import { ProjectFeature } from "@/components/ProjectFeature";
 import { NeighborhoodCoverage } from "@/components/NeighborhoodCoverage";
-import { PhotoCredit } from "@/components/PhotoCredit";
 import { ApartmentScopePlanner } from "@/components/ApartmentScopePlanner";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -143,7 +144,6 @@ export default async function BlogPost({
               priority
             />
           </div>
-          <PhotoCredit photo={p.cover} />
         </div>
 
         {/* Body */}
@@ -180,6 +180,7 @@ export default async function BlogPost({
                     {para}
                   </p>
                 ))}
+                {index === 0 && <GuideExample slug={slug} />}
                 {block.table && (
                   <div className="mt-5 overflow-x-auto rounded-none border border-[var(--color-line)]" role="region" aria-label={block.h2} tabIndex={0}>
                     <table className="w-full text-left text-sm">
@@ -203,6 +204,7 @@ export default async function BlogPost({
             ))}
 
             {isCostGuide && <ApartmentScopePlanner />}
+            {p.category === "Showroom repairs" && <WallBrief source={slug} />}
 
             {p.references && (
               <section className="mt-10">
@@ -298,14 +300,13 @@ export default async function BlogPost({
                   </h3>
                 </div>
               </Link>
-              <PhotoCredit photo={r.cover} />
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {(p.cover.id.startsWith("/projects/") || ["tribeca-loft-painting-guide","plaster-repair-after-wall-sconce-removal"].includes(slug)) && <ProjectFeature repair={slug.includes("drywall") || slug.includes("sconce")} />}
+      {(p.category === "Showroom repairs" || ["tribeca-loft-painting-guide","plaster-repair-after-wall-sconce-removal"].includes(slug)) && <ProjectFeature repair={slug.includes("drywall") || slug.includes("sconce")} />}
       <NeighborhoodCoverage guide={p.slug} />
       <CTASection href={estimateHref} />
       <div className="h-20" />

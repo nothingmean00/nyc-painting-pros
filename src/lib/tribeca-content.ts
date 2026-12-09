@@ -1,3 +1,4 @@
+import { fieldNotes, additionalGuides } from "./showroom-guides";
 import type { Post } from "./blog";
 import type { MoneyPage } from "./money-pages";
 import { tribeca, photos, projectPath } from "./projects";
@@ -86,7 +87,7 @@ export const tribecaPosts: Post[] = guides.map(
     category: "Showroom repairs",
     date: "2026-12-09",
     author: "NYC Painting Pros",
-    readMinutes: 1,
+    readMinutes: 2,
     cover: photos[i],
     relatedPages: [
       index === 2 || index === 3
@@ -99,6 +100,7 @@ export const tribecaPosts: Post[] = guides.map(
     blocks: [
       { h2: h1, body: [a] },
       { h2, body: [b] },
+      fieldNotes[tribeca.guides[index]],
     ],
     references: [
       project,
@@ -109,6 +111,7 @@ export const tribecaPosts: Post[] = guides.map(
     ],
   }),
 );
+tribecaPosts.push(...additionalGuides);
 export const tribecaPages: MoneyPage[] = [
   {
     slug: retail,

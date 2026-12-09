@@ -1,4 +1,3 @@
-import { PhotoCredit } from "@/components/PhotoCredit";
 import { withRouteSocial } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -85,9 +84,9 @@ export default function BlogIndex() {
             </span>
           </div>
         </Link>
-        <PhotoCredit photo={featured.cover} />
         </div>
 
+        <aside className="mt-9 bg-ink text-cream p-6 sm:p-9 grid md:grid-cols-[1fr_auto] gap-6 items-center"><div><p className="text-xs tracking-widest uppercase">Field guides · 50 Hudson Street</p><h2 className="font-display text-3xl mt-3">From the first wall cut to Full Gloss</h2><p className="mt-2">Explore nine practical guides from a Tribeca showroom repair, or build a brief for your own wall.</p></div><div className="flex flex-col gap-3 underline underline-offset-4"><Link href="/showroom-repair-guide">Browse the field guide →</Link><Link href="/showroom-repair-guide#wall-brief">Build a repair brief →</Link></div></aside>
         <nav aria-label="Guide topics" className="mt-10 flex flex-wrap gap-3">
           {categories.map((category, index) => <a key={category} href={"#guide-topic-" + index} className="rounded-none border border-[var(--color-line)] px-4 py-2 text-sm font-semibold">{category}</a>)}
         </nav>
@@ -127,7 +126,6 @@ export default function BlogIndex() {
                 </span>
               </div>
             </Link>
-            <PhotoCredit photo={p.cover} />
             </div>
           ))}
         </div>

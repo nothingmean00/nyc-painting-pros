@@ -1,13 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/Icons";
-import { PhotoCredit } from "@/components/PhotoCredit";
 import { unsplash } from "@/lib/blog";
 import { wallcoveringOffers } from "@/lib/wallcovering-offers";
-import { wallcoveringPhotos } from "@/lib/wallcovering-photos";
 
 export function CommercialWallcovering() {
-  const photo = wallcoveringPhotos.covering;
+  const photo = { id: "photo-1497366811353-6870744d04b2", alt: "Office interior with desks and wall finishes" };
   return (
     <section id="commercial-wallcovering" aria-labelledby="wallcovering-heading" className="scroll-mt-32 border-y border-[var(--color-line)] bg-white">
       <div className="container-x section-pad grid items-start gap-10 lg:grid-cols-[.95fr_1.05fr] lg:gap-16">
@@ -20,7 +18,6 @@ export function CommercialWallcovering() {
             <div className="relative aspect-[16/10] overflow-hidden">
               <Image unoptimized src={unsplash(photo.id, 950)} alt={photo.alt} fill sizes="(max-width: 1023px) 95vw, 44vw" className="object-cover" />
             </div>
-            <figcaption><PhotoCredit photo={photo} /></figcaption>
           </figure>
         </div>
         <ul className="divide-y divide-[var(--color-line)] border-y border-[var(--color-line)]">
