@@ -193,7 +193,7 @@ export default async function ServicePage({
         </div>
       </section>
 
-      {(["commercial-painting","drywall-plaster-repair","interior-painting"].includes(slug)) && <ProjectFeature repair={slug.includes("drywall") || slug.includes("sconce")} />}
+      {(["commercial-painting","drywall-plaster-repair","interior-painting"].includes(slug)) && <ProjectFeature showroom={slug === "commercial-painting"} repair={slug.includes("drywall") || slug.includes("sconce")} />}
       <CTASection title={`Need ${s.name.toLowerCase()} in NYC?`} href={`/contact?service=${s.slug}`} />
       <div className="h-20" />
     </>

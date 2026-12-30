@@ -73,11 +73,47 @@ export const photos = [
   },
   {
     id: "/projects/tribeca/vanity-wall.webp",
-    alt: "Finished wall above the curved basin",
+    alt: "A side view of the restored wall and curved basin",
   },
   {
     id: "/projects/tribeca/tribeca-showroom.webp",
     alt: "Finished Frank Darling mirror wall at 50 Hudson Street",
+  },
+  {
+    id: "/projects/tribeca/finished-vanity.webp",
+    alt: "The restored red wall, mirror and pair of sconces above the showroom basin",
+  },
+  {
+    id: "/projects/tribeca/cut-lines.webp",
+    alt: "Rectangular cut lines beside the illuminated sconce before repair",
+  },
+  {
+    id: "/projects/tribeca/repair-in-progress.webp",
+    alt: "A crew member inspects the opening next to the mirror",
+  },
+  {
+    id: "/projects/tribeca/wall-support.webp",
+    alt: "The crew works on the backing inside the open wall",
+  },
+  {
+    id: "/projects/tribeca/wall-preparation.webp",
+    alt: "Two broad patches extend past the original cuts",
+  },
+  {
+    id: "/projects/tribeca/blade-detail.webp",
+    alt: "A wide blade spreads compound beyond the edge of the patch",
+  },
+  {
+    id: "/projects/tribeca/sconce-detail.webp",
+    alt: "A finisher smooths the patch in the light of the sconce",
+  },
+  {
+    id: "/projects/tribeca/first-reference.webp",
+    alt: "Farrow & Ball Etruscan Red No. 56, the initial paint reference",
+  },
+  {
+    id: "/projects/tribeca/window-light.webp",
+    alt: "Daylight on the curved banquette in the Tribeca showroom",
   },
 ];
 export const tribeca = {
@@ -96,7 +132,7 @@ export const tribeca = {
     "interior-painting",
   ],
   photos,
-  hero: photos[17],
+  hero: photos[16],
   film: "/projects/tribeca/story.mp4",
   guides: [
     "sconce-installation-wall-repair",

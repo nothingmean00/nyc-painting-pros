@@ -65,12 +65,12 @@ export default async function Watch({
       <div className="mt-9 max-w-3xl space-y-5 leading-7">
         <h2 className="font-display text-3xl">What to look for</h2>
         <p>
-          Start with the red wall between the two sconces. When the mirror comes
-          down, the rectangular cuts reveal loose drywall and a section that
-          needs more support. The crew adds wood studs and repairs the plaster.
+          At 00:03, look beside the sconce for the rectangular opening. At 00:08,
+          the crew works inside the wall. Loose drywall behind the mirror
+          needed additional wood studs before the plaster repair.
         </p>
         <p>
-          Look at the width of the white patches. The compound extends past the
+          At 00:12, look at the width of the white patches. The compound extends past the
           cut edges to ease the transition into the surrounding wall. In the
           last frames, follow the reflection from each light across the finished
           Terre d’Egypte No. 247 in Full Gloss.

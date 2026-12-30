@@ -335,7 +335,7 @@ export default async function MoneyPage({
       </section>
 
       <NeighborhoodCoverage project={p.slug} />
-      {(["tribeca-loft-painting","drywall-repair-nyc","luxury-retail-showroom-painting-nyc","full-gloss-wall-painting-nyc","retail-fitting-room-painting-nyc","skim-coating-nyc","retail-wall-repair-after-fixture-removal-nyc","corrective-repainting-for-visible-wall-patches-nyc"].includes(slug)) && <ProjectFeature repair={/drywall|skim-coating|patches|fixture-removal/.test(slug)} />}
+      {(["tribeca-loft-painting","drywall-repair-nyc","luxury-retail-showroom-painting-nyc","full-gloss-wall-painting-nyc","retail-fitting-room-painting-nyc","skim-coating-nyc","retail-wall-repair-after-fixture-removal-nyc","corrective-repainting-for-visible-wall-patches-nyc"].includes(slug)) && <ProjectFeature showroom={slug === "luxury-retail-showroom-painting-nyc"} repair={/drywall|skim-coating|patches|fixture-removal/.test(slug)} />}
       <CTASection title={wallcovering ? "Get a quote for your project" : `Get a free estimate for ${p.keyword.toLowerCase()}`} href={`/contact?project=${p.slug}`} />
       <div className="h-20" />
     </>

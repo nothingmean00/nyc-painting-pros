@@ -5,11 +5,13 @@ import { projects, tribeca } from "@/lib/projects";
 export function ProjectFeature({
   project = tribeca,
   repair = false,
+  showroom = false,
 }: {
   project?: (typeof projects)[number];
   repair?: boolean;
+  showroom?: boolean;
 }) {
-  const image = repair ? project.photos[4] : project.hero;
+  const image = repair ? project.photos[25] : showroom ? project.photos[28] : project.hero;
   return (
     <aside className="container-x my-12">
       <Link

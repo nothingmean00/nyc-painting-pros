@@ -6,7 +6,7 @@ import { site } from "@/lib/site";
 import { getPost } from "@/lib/blog";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs } from "@/lib/schema";
-import { Comparison, Film, Quote } from "@/components/ProjectMedia";
+import { Comparison, Film, ProjectGallery, Quote } from "@/components/ProjectMedia";
 import {
   crewClips,
   crewVideos,
@@ -106,13 +106,13 @@ export default async function Project(props: Props) {
             {p.name}
           </h1>
           <p className="text-lg leading-8">
-            Two sconces cast light across a deep red wall. Restoring the finish
-            meant opening the wall behind the mirror, repairing the plaster and
-            finding the right red.
+            Under two sconces, even a small ridge can cast a shadow. At
+            Frank Darling’s Tribeca showroom, we rebuilt the wall behind the
+            mirror and matched its deep red Full Gloss finish.
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-3 mt-7 underline underline-offset-4">
-            <a href="#crew">Watch the crew at work ↓</a>
-            <a href="#stages">Compare the four stages ↓</a>
+            <a href="#film">▶ Watch the 24-second film</a>
+            <a href="#stages">See the four stages ↓</a>
           </div>
         </div>
         <Image
@@ -137,6 +137,16 @@ export default async function Project(props: Props) {
           </div>
         ))}
       </dl>
+      <section id="film" aria-labelledby="film-title" className="my-14 scroll-mt-36">
+        <div className="flex flex-wrap gap-4 items-end justify-between mb-6">
+          <div>
+            <p className="text-xs tracking-[.18em] uppercase mb-3">Project film · 00:24 · Silent with captions</p>
+            <h2 id="film-title" className="font-display text-4xl sm:text-5xl">What the light reveals</h2>
+          </div>
+          <Link href={watchPath} className="underline underline-offset-4">Film and scene notes →</Link>
+        </div>
+        <Film />
+      </section>
       <section
         id="crew"
         aria-labelledby="crew-heading"
@@ -180,18 +190,16 @@ export default async function Project(props: Props) {
         <div className="space-y-5 leading-7">
           <h2 className="font-display text-4xl">Behind the mirror</h2>
           <p>
-            The November 17 inquiry described channels cut for two hardwired
-            sconces and a single wall to repaint. After estimating and
-            coordination on November 26–30, work began on December 1. On site,
-            the crew found loose drywall and damaged plaster extending behind
-            the mirror. The opening needed additional support before the surface
-            could be finished.
+            The brief was to close the channels cut for two hardwired
+            sconces and repaint one wall. Behind the mirror, loose drywall
+            and damaged plaster extended past the cuts. The edges needed
+            support before we could patch them.
           </p>
           <p>
-            Over the following week we added wood studs behind the affected
-            sections, repaired the drywall and plaster, then filled, smoothed
-            and sanded the transitions. The sconces made even small changes in
-            the surface easy to see.
+            We added wood studs, repaired the drywall and plaster, then
+            spread compound beyond the openings. Compare the cut lines with
+            the much wider patches. That extra width gave us room to sand a
+            gradual transition into the surrounding wall.
           </p>
           <p>
             Our scope covered the wall and finish. Electrical work is separate.
@@ -199,65 +207,35 @@ export default async function Project(props: Props) {
           <Quote repair />
         </div>
       </div>
-      <div className="bg-white grid md:grid-cols-2">
-        <Image
-          src={p.photos[18].id}
-          alt={p.photos[18].alt}
-          width={1080}
-          height={720}
-          className="w-full h-full object-cover"
-        />
-        <div className="p-7 lg:p-12 space-y-5 leading-7">
-          <h2 className="font-display text-4xl">Two reds, one match</h2>
-          <p>
-            The first paint reference was Farrow &amp; Ball Etruscan Red No. 56.
-            After the initial purchase, the team identified the existing color
-            as Terre d’Egypte No. 247 and sourced it in Full Gloss.
-          </p>
-          <p>
-            On December 8 we finished painting and photographed the repaired
-            wall. Look at the reflection beside the mirror, where the light
-            travels across the former cut lines.
-          </p>
-          <Link className="underline" href="/blog/terre-egypte-etruscan-red">
-            How to check a paint match →
-          </Link>
-        </div>
-      </div>
-      <section className="my-16">
-        <h2 className="font-display text-4xl mb-6">
-          {mainFilm.seconds} seconds on Hudson Street
-        </h2>
-        <Film />
-        <Link href={watchPath} className="inline-block mt-4 underline">
-          Watch the Tribeca wall repair video with scene notes →
-        </Link>
-        <p className="mt-3 text-sm">
-          Silent film with captions. The crew opens the damaged section, fills
-          the cut edges and smooths the patches. The final view shows the mirror
-          flanked by two lit sconces.
+      <section className="bg-white p-6 md:p-10">
+        <h2 className="font-display text-4xl">Two reds, one match</h2>
+        <p className="mt-4 max-w-3xl leading-7">
+          The first paint order was for Farrow &amp; Ball Etruscan Red No. 56.
+          Before painting, the team identified the existing finish as
+          Terre d’Egypte No. 247 and sourced it in Full Gloss.
         </p>
-      </section>
-      <section>
-        <h2 className="font-display text-4xl mb-6">From the job site</h2>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {[7, 3, 9, 10, 12, 19].map((i) => (
-            <figure key={i}>
-              <a href={p.photos[i].id}>
-                <Image
-                  src={p.photos[i].id}
-                  alt={p.photos[i].alt}
-                  width={800}
-                  height={533}
-                  sizes="(min-width:1024px) 33vw,100vw"
-                />
-              </a>
-              <figcaption className="mt-2 text-sm">
-                {p.photos[i].alt}
+        <div className="grid gap-6 md:grid-cols-2 my-7">
+          {([ [27, "First reference", "Etruscan Red No. 56"],
+              [20, "Final finish", "Terre d’Egypte No. 247"] ] as const).map(([id, label, color]) => (
+            <figure key={id}>
+              <Image src={p.photos[id].id} alt={p.photos[id].alt}
+                width={1800} height={1200} sizes="(min-width:768px) 45vw,100vw"
+                className="w-full" />
+              <figcaption className="mt-4">
+                <span className="block uppercase tracking-widest text-xs text-muted">{label}</span>
+                <span className="font-display text-2xl">{color}</span>
               </figcaption>
             </figure>
           ))}
         </div>
+        <Link className="underline underline-offset-4" href="/blog/terre-egypte-etruscan-red">
+          How to check a paint match →
+        </Link>
+      </section>
+      <section className="mt-16">
+        <p className="uppercase text-xs tracking-[.18em] mb-3">Six photographs · Select to enlarge</p>
+        <h2 className="font-display text-4xl mb-6">From the job site</h2>
+        <ProjectGallery />
       </section>
       <div className="grid md:grid-cols-2 gap-10 my-16 leading-7">
         <section className="space-y-4">
